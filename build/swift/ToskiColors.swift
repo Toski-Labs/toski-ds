@@ -83,6 +83,12 @@ public enum ToskiColors {
     public static let mLine          = dynamic(light: 0x231B17, dark: 0xF4E4CC)
     /// Olho e focinho do mascote
     public static let mInk           = dynamic(light: 0x231B17, dark: 0x100C0A)
+    /// Peça rosa do confete dos momentos (igual nos dois temas)
+    public static let confettiRose   = dynamic(light: 0xE8B4B0, dark: 0xE8B4B0)
+    /// Peça lilás do confete dos momentos (igual nos dois temas)
+    public static let confettiLilac  = dynamic(light: 0x8C93B8, dark: 0x8C93B8)
+    /// Peça areia do confete dos momentos (igual nos dois temas)
+    public static let confettiSand   = dynamic(light: 0xE2C79A, dark: 0xE2C79A)
 
     // MARK: Pets
 
@@ -171,6 +177,7 @@ public enum ToskiShadow {
     public static let raised = Style(y: 1, blur: 3, color: ToskiColors.fixed(0x231B17), opacity: 0.15)
     public static let floating = Style(y: 8, blur: 24, color: ToskiColors.fixed(0x231B17), opacity: 0.22)
     public static let sheet = Style(y: -8, blur: 32, color: ToskiColors.fixed(0x231B17), opacity: 0.18)
+    public static let sticker = Style(y: 2, blur: 6, color: ToskiColors.fixed(0x000000), opacity: 0.18)
 
     /// Anel de contorno fino que acompanha uma sombra (SwiftUI: .overlay(shape.stroke(color.opacity(opacity), lineWidth: width))).
     public struct Ring: Sendable {

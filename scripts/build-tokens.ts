@@ -307,6 +307,8 @@ function buildAppJson(themeId?: string): string {
     spacing: mobile.spacing,
     size: mobile.size,
     ...Object.fromEntries(Object.entries(mobile.rules).map(([k, rule]) => [k, { rule }])),
+    // Movimento sem as descrições (o app compara os valores; o texto fica em mobile.json e no Swift do DS).
+    motion: stripDescriptions(motion),
     ...(themeId ? { product: productData(themeId, 'mobile') } : {}),
   };
   if (themeId) data.$description = `${data.$description} Tema: ${themes[themeId].name} (base + tema ${themeId}).`;

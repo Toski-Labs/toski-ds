@@ -137,6 +137,21 @@
       "light": "#231B17",
       "dark": "#100C0A",
       "use": "Olho e focinho do mascote"
+    },
+    "confettiRose": {
+      "light": "#E8B4B0",
+      "dark": "#E8B4B0",
+      "use": "Peça rosa do confete dos momentos (igual nos dois temas)"
+    },
+    "confettiLilac": {
+      "light": "#8C93B8",
+      "dark": "#8C93B8",
+      "use": "Peça lilás do confete dos momentos (igual nos dois temas)"
+    },
+    "confettiSand": {
+      "light": "#E2C79A",
+      "dark": "#E2C79A",
+      "use": "Peça areia do confete dos momentos (igual nos dois temas)"
     }
   },
   "colorNeve": {
@@ -387,6 +402,12 @@
       "color": "#231B17",
       "opacity": 0.18
     },
+    "sticker": {
+      "y": 2,
+      "blur": 6,
+      "color": "#000000",
+      "opacity": 0.18
+    },
     "glass": {
       "light": {
         "y": 1,
@@ -460,10 +481,101 @@
     "toast": 56
   },
   "pdf": {
-    "rule": "O PDF usa sempre os valores claros dos tokens, nunca o tema do aparelho."
+    "rule": "O arquivo do PDF usa sempre os valores claros; só a prévia na tela escura usa os escuros."
   },
   "appleButton": {
     "rule": "Botão \"Continuar com a Apple\" segue a diretriz da Apple e fica fora da paleta: claro = fundo #000000, texto #FFFFFF; escuro = fundo #FFFFFF, texto #000000."
+  },
+  "motion": {
+    "curve": {
+      "easeInOut": [
+        0.42,
+        0,
+        0.58,
+        1
+      ],
+      "easeOut": [
+        0,
+        0,
+        0.58,
+        1
+      ],
+      "settle": [
+        0.2,
+        0.8,
+        0.3,
+        1
+      ],
+      "bounce": [
+        0.3,
+        1.5,
+        0.5,
+        1
+      ]
+    },
+    "ball": {
+      "keyframes": [
+        0,
+        0.45,
+        0.6,
+        1
+      ],
+      "viewBoxWidth": 222,
+      "slow": {
+        "duration": 1.8,
+        "rise": 14
+      },
+      "fast": {
+        "duration": 1.2,
+        "rise": 16
+      }
+    },
+    "dots": {
+      "duration": 1.2,
+      "delays": [
+        0,
+        0.2,
+        0.4
+      ],
+      "keyframes": [
+        0,
+        0.4,
+        0.8,
+        1
+      ],
+      "low": 0.25,
+      "high": 1
+    },
+    "spinner": {
+      "duration": 0.9
+    },
+    "panel": {
+      "duration": 0.3,
+      "reducedDuration": 0.2,
+      "dragReturnDuration": 0.2
+    },
+    "toast": {
+      "enterDuration": 0.25,
+      "curve": "easeOut",
+      "slide": 16,
+      "reducedDuration": 0.2,
+      "visible": {
+        "withoutAction": 4,
+        "withAction": 6,
+        "voiceOver": 10
+      }
+    },
+    "interaction": {
+      "pressedOpacity": 0.7,
+      "disabledOpacity": 0.5
+    },
+    "moment": {
+      "reducedFade": 0.2,
+      "pulse": {
+        "duration": 1.6,
+        "scale": 1.14
+      }
+    }
   },
   "product": {
     "id": "koti",
