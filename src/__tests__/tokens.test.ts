@@ -220,12 +220,23 @@ describe('paletas (Nova XP)', () => {
       expect(app.color.background).toMatchObject({ light: '#F7F1E8', dark: '#231B17' });
       expect(Object.keys(app.color)).toEqual(expect.arrayContaining(['neutralFill', 'glass', 'glassBorder', 'tabGlass', 'checkLine', 'badgeBg', 'petA', 'petB', 'mLine', 'mInk']));
       // chaves novas depois das antigas: a ordem do que o app já lê não muda
-      expect(Object.keys(app.color).slice(-10)).toEqual(['neutralFill', 'glass', 'glassBorder', 'tabGlass', 'checkLine', 'badgeBg', 'petA', 'petB', 'mLine', 'mInk']);
+      expect(Object.keys(app.color).slice(-13)).toEqual(['neutralFill', 'glass', 'glassBorder', 'tabGlass', 'checkLine', 'badgeBg', 'petA', 'petB', 'mLine', 'mInk', 'confettiRose', 'confettiLilac', 'confettiSand']);
       expect(Object.keys(app.shadow).slice(-2)).toEqual(['glass', 'glassNeve']);
       expect(app.shadow.glass.dark.ring).toEqual({ width: 0.5, color: '#F7F1E8', opacity: 0.06 });
       expect(app.shadow.glassNeve.light).toEqual({ y: 1, blur: 3, color: '#000000', opacity: 0.08, ring: { width: 0.5, color: '#000000', opacity: 0.06 } });
     }
     expect(read('app-tokens.json')).toHaveProperty('colorNeve');
+  });
+
+  it('os momentos saem no app-tokens: sombra do selo, cores do confete e a regra do PDF', () => {
+    for (const theme of themeIds) {
+      const app = read(`app-tokens.${theme}.json`);
+      expect(app.shadow.sticker).toEqual({ y: 2, blur: 6, color: '#000000', opacity: 0.18 });
+      expect(app.color.confettiRose).toMatchObject({ light: '#E8B4B0', dark: '#E8B4B0' });
+      expect(app.color.confettiLilac).toMatchObject({ light: '#8C93B8', dark: '#8C93B8' });
+      expect(app.color.confettiSand).toMatchObject({ light: '#E2C79A', dark: '#E2C79A' });
+      expect(app.pdf.rule).toBe('O arquivo do PDF usa sempre os valores claros; só a prévia na tela escura usa os escuros.');
+    }
   });
 
   it('forma, espaço e tipografia da Nova XP saem no app-tokens', () => {

@@ -33,7 +33,10 @@
     "petA": "#F3E4CF",
     "petB": "#E4EEDC",
     "mLine": "#231B17",
-    "mInk": "#231B17"
+    "mInk": "#231B17",
+    "confettiRose": "#E8B4B0",
+    "confettiLilac": "#8C93B8",
+    "confettiSand": "#E2C79A"
   },
   "dark": {
     "background": "#231B17",
@@ -61,7 +64,10 @@
     "petA": "#3A2D23",
     "petB": "#2C3A27",
     "mLine": "#F4E4CC",
-    "mInk": "#100C0A"
+    "mInk": "#100C0A",
+    "confettiRose": "#E8B4B0",
+    "confettiLilac": "#8C93B8",
+    "confettiSand": "#E2C79A"
   },
   "pet": {
     "avatars": [
@@ -220,6 +226,12 @@
       "y": -8,
       "blur": 32,
       "color": "#231B17",
+      "opacity": 0.18
+    },
+    "sticker": {
+      "y": 2,
+      "blur": 6,
+      "color": "#000000",
       "opacity": 0.18
     }
   },
@@ -533,7 +545,7 @@
     "triangulo": "triangle"
   },
   "rules": {
-    "pdf": "O PDF usa sempre os valores claros dos tokens, nunca o tema do aparelho.",
+    "pdf": "O arquivo do PDF usa sempre os valores claros; só a prévia na tela escura usa os escuros.",
     "appleButton": "Botão \"Continuar com a Apple\" segue a diretriz da Apple e fica fora da paleta: claro = fundo #000000, texto #FFFFFF; escuro = fundo #FFFFFF, texto #000000."
   }
 }

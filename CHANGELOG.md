@@ -5,6 +5,27 @@ Escreva as mudanças em "Próxima versão" enquanto trabalha; `npm run release` 
 
 ## Próxima versão
 
+Sugestão de número ao lançar: **0.10.0** (novidades que o app recebe; nada que existe muda de valor).
+
+### Adicionado
+
+- **Sombra `sticker`** (`y 2, blur 6, #000000 a 18 %`): o selo girado do desconto nas ofertas da Black Friday. É o
+  `0 2px 6px rgba(0,0,0,0.18)` dos quadros (`NxParte31Plus`, `NxParte35Aj`). No app ela vivia em `ToskiShadow.sticker`, com
+  um `TODO(ds)`. Está em `mobile.shadow`, `ToskiShadow.sticker` (Swift) e `shadow.sticker` dos `app-tokens*.json`.
+- **Cores do confete dos momentos** (só app): `confettiRose` `#E8B4B0`, `confettiLilac` `#8C93B8` e `confettiSand` `#E2C79A`,
+  iguais no claro e no escuro, como no quadro `AnVacinaFeita` e no app (`ToskiLocalToken`, com `TODO(ds)`). As outras três
+  cores do confete (`accent`, `caramelo`, `checkLine`) já eram tokens.
+
+### Mudado
+
+- **Regra `pdf`** (`mobile.rules.pdf` e `pdf.rule` dos `app-tokens*.json`): agora diz "O arquivo do PDF usa sempre os
+  valores claros; só a prévia na tela escura usa os escuros." Decisão de 4 dez 2026 (D5 do app).
+
+### Fica fora
+
+- **Cão e gato em camadas separadas** (a "respiração" dos momentos, em que eles sobem 4 pt a cada 2,4 s, defasados). Isso
+  é asset, não token: a dupla do DS (`DuplaBase`) é uma imagem só. Fica registrado para uma leva de assets.
+
 ## 0.9.0 — 2026-11-16
 
 ### Adicionado
