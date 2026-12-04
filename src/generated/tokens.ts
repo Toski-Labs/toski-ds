@@ -100,6 +100,18 @@ export const tokens = {
         0,
         0.58,
         1
+      ],
+      "settle": [
+        0.2,
+        0.8,
+        0.3,
+        1
+      ],
+      "bounce": [
+        0.3,
+        1.5,
+        0.5,
+        1
       ]
     },
     "ball": {
@@ -157,6 +169,13 @@ export const tokens = {
     "interaction": {
       "pressedOpacity": 0.7,
       "disabledOpacity": 0.5
+    },
+    "moment": {
+      "reducedFade": 0.2,
+      "pulse": {
+        "duration": 1.6,
+        "scale": 1.14
+      }
     }
   },
   "icons": [

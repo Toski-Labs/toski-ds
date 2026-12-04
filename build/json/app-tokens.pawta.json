@@ -486,6 +486,97 @@
   "appleButton": {
     "rule": "Botão \"Continuar com a Apple\" segue a diretriz da Apple e fica fora da paleta: claro = fundo #000000, texto #FFFFFF; escuro = fundo #FFFFFF, texto #000000."
   },
+  "motion": {
+    "curve": {
+      "easeInOut": [
+        0.42,
+        0,
+        0.58,
+        1
+      ],
+      "easeOut": [
+        0,
+        0,
+        0.58,
+        1
+      ],
+      "settle": [
+        0.2,
+        0.8,
+        0.3,
+        1
+      ],
+      "bounce": [
+        0.3,
+        1.5,
+        0.5,
+        1
+      ]
+    },
+    "ball": {
+      "keyframes": [
+        0,
+        0.45,
+        0.6,
+        1
+      ],
+      "viewBoxWidth": 222,
+      "slow": {
+        "duration": 1.8,
+        "rise": 14
+      },
+      "fast": {
+        "duration": 1.2,
+        "rise": 16
+      }
+    },
+    "dots": {
+      "duration": 1.2,
+      "delays": [
+        0,
+        0.2,
+        0.4
+      ],
+      "keyframes": [
+        0,
+        0.4,
+        0.8,
+        1
+      ],
+      "low": 0.25,
+      "high": 1
+    },
+    "spinner": {
+      "duration": 0.9
+    },
+    "panel": {
+      "duration": 0.3,
+      "reducedDuration": 0.2,
+      "dragReturnDuration": 0.2
+    },
+    "toast": {
+      "enterDuration": 0.25,
+      "curve": "easeOut",
+      "slide": 16,
+      "reducedDuration": 0.2,
+      "visible": {
+        "withoutAction": 4,
+        "withAction": 6,
+        "voiceOver": 10
+      }
+    },
+    "interaction": {
+      "pressedOpacity": 0.7,
+      "disabledOpacity": 0.5
+    },
+    "moment": {
+      "reducedFade": 0.2,
+      "pulse": {
+        "duration": 1.6,
+        "scale": 1.14
+      }
+    }
+  },
   "product": {
     "id": "pawta",
     "name": "Pawta",
