@@ -186,12 +186,18 @@ public enum ToskiMotionTokens {
         public static let pressedOpacity: Double = 0.7
         public static let disabledOpacity: Double = 0.5
     }
-    /// Momentos do app (vacina feita, tudo em dia, Plus ativado…). Curvas: settle é a "mola" sem rebote (sai rápido e assenta devagar) e bounce é a "mola com rebote" (passa do valor e volta), em motion.curve. Com "reduzir movimento", o estado final aparece com um fade ease-in-out de reducedFade. O coração da dupla pulsa 1 → pulse.scale → 1 a cada pulse.duration (ease-in-out em cada metade) e para com "reduzir movimento".
+    /// Momentos do app (vacina feita, tudo em dia, Plus ativado…). Curvas: settle é a "mola" sem rebote (sai rápido e assenta devagar) e bounce é a "mola com rebote" (passa do valor e volta), em motion.curve. Com "reduzir movimento", o estado final aparece com um fade ease-in-out de reducedFade. O coração da dupla pulsa 1 → pulse.scale → 1 a cada pulse.duration (ease-in-out em cada metade) e para com "reduzir movimento". O cão e o gato da dupla respiram: sobem breathe.rise pt e voltam a cada breathe.duration (ease-in-out em cada metade), o gato breathe.offset depois do cão; são breathe.cycles ciclos por aparição da tela, depois cada camada termina o ciclo e para. Com "reduzir movimento", ficam parados.
     public enum Moment {
         public static let reducedFade: Double = 0.2
         public enum Pulse {
             public static let duration: Double = 1.6
             public static let scale: Double = 1.14
+        }
+        public enum Breathe {
+            public static let duration: Double = 2.4
+            public static let rise: Double = 4
+            public static let offset: Double = 1.2
+            public static let cycles: Double = 3
         }
     }
 }

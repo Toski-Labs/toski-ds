@@ -20,6 +20,11 @@ Sugestão de número ao lançar: **0.10.0** (novidades que o app recebe; nada qu
   substitui a animação com reduzir movimento) e `pulse` (`duration` 1,6, `scale` 1,14: o coração da dupla). São os valores
   que o app usa hoje em `MomentMotion` e `MomentPairDisc.pulse`, com `TODO(ds)`. No Swift: `ToskiMotionTokens.Curve.settle`,
   `.bounce` e `ToskiMotionTokens.Moment`. Também saem em `web*.json` e em `tokens.ts`, como o resto de `motion`.
+- **Respiração da dupla** (`motion.moment.breathe`: `duration` 2,4, `rise` 4, `offset` 1,2, `cycles` 3): o cão e o gato
+  sobem `rise` pt e voltam a cada `duration` s (ease-in-out em cada metade), o gato `offset` s depois do cão. São `cycles`
+  ciclos por aparição da tela; depois cada camada termina o ciclo e para. Com reduzir movimento, ficam parados. Valores do
+  `NxParte52` do app (parte 52 do canvas 4, `BREATHE = {2.4, 4, 1.2}`) e da decisão de 8 dez 2026 (3 respirações). No Swift:
+  `ToskiMotionTokens.Moment.Breathe`.
 - **`motion` no `app-tokens*.json`**: o bloco inteiro, sem as descrições, entra depois de `appleButton` (e antes de
   `product`, nos temas). Até aqui o app não recebia nenhum token de movimento e comparava os valores à mão. O que já existia
   no arquivo não muda.
@@ -35,8 +40,8 @@ Sugestão de número ao lançar: **0.10.0** (novidades que o app recebe; nada qu
   (leva 6d1) e o disco passou a usar o `heroBackground`. Decisão de 4 dez 2026.
 - **A mola `response 0,45 / damping 0,75`** da leva 23 do app: também saiu do app no #163, e por isso não vira token. Os
   momentos usam as curvas `settle` e `bounce`.
-- **Cão e gato em camadas separadas** (a "respiração" dos momentos, em que eles sobem 4 pt a cada 2,4 s, defasados). Isso
-  é asset, não token: a dupla do DS (`DuplaBase`) é uma imagem só. Fica registrado para uma leva de assets.
+- **Cão e gato em camadas separadas**: o movimento da respiração virou token (`motion.moment.breathe`, acima), mas as
+  camadas são asset: a dupla do DS (`DuplaBase`) é uma imagem só. Fica registrado para uma leva de assets.
 
 ## 0.9.0 — 2026-11-16
 
