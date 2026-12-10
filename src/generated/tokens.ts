@@ -175,6 +175,12 @@ export const tokens = {
       "pulse": {
         "duration": 1.6,
         "scale": 1.14
+      },
+      "breathe": {
+        "duration": 2.4,
+        "rise": 4,
+        "offset": 1.2,
+        "cycles": 3
       }
     }
   },

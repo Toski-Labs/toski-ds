@@ -238,7 +238,11 @@ describe('paletas (Nova XP)', () => {
       expect(app.pdf.rule).toBe('O arquivo do PDF usa sempre os valores claros; só a prévia na tela escura usa os escuros.');
       expect(app.motion.curve.settle).toEqual([0.2, 0.8, 0.3, 1]);
       expect(app.motion.curve.bounce).toEqual([0.3, 1.5, 0.5, 1]);
-      expect(app.motion.moment).toEqual({ reducedFade: 0.2, pulse: { duration: 1.6, scale: 1.14 } });
+      expect(app.motion.moment).toEqual({
+        reducedFade: 0.2,
+        pulse: { duration: 1.6, scale: 1.14 },
+        breathe: { duration: 2.4, rise: 4, offset: 1.2, cycles: 3 },
+      });
       // sem descrições: o app só compara valores
       expect(JSON.stringify(app.motion)).not.toMatch(/description/);
       // motion entra depois de tudo o que o app já lia
