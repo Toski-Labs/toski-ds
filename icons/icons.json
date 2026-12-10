@@ -1,5 +1,5 @@
 {
-  "$description": "Ícones de traço do Toski DS. Cada SVG em icons/svg/ é a fonte do desenho (24×24, stroke = currentColor no uso). \"web\" é o nome no componente Icon (inglês); \"mobile\" é o nome no app (arquivo em docs/design/assets/svg/icons/ e case do ToskiIcon). width e stroke-width do SVG são o tamanho e o traço padrão do canvas. Sem \"mobile\" = só web.",
+  "$description": "Ícones de traço do Toski DS. Cada SVG em icons/svg/ é a fonte do desenho (24×24, stroke = currentColor no uso). \"web\" é o nome no componente Icon (inglês); \"mobile\" é o nome no app (arquivo em docs/design/assets/svg/icons/ e case do ToskiIcon). width e stroke-width do SVG são o tamanho e o traço padrão do canvas. Sem \"mobile\" = só web. \"fill\": true = ícone cheio (fill = currentColor, sem traço); o SVG tem fill e o build confere os dois.",
   "ajuda": {
     "web": "help",
     "mobile": "ajuda"
@@ -158,7 +158,8 @@
   },
   "mais-opcoes": {
     "web": "more",
-    "mobile": "mais-opcoes"
+    "mobile": "mais-opcoes",
+    "fill": true
   },
   "mais": {
     "web": "plus",
@@ -325,5 +326,14 @@
   "sino": {
     "web": "notification",
     "mobile": "sino"
+  },
+  "familia": {
+    "web": "family",
+    "mobile": "familia"
+  },
+  "play": {
+    "web": "play",
+    "mobile": "play",
+    "fill": true
   }
 }

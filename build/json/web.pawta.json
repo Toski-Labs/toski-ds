@@ -28,10 +28,16 @@
     "accent-text": "#3E4C8A",
     "link": "#2C376A",
     "phone-ring": "transparent",
+    "phone-bezel": "#1B1511",
     "footer": "#231B17",
     "footer-ink": "#F7F1E8",
     "footer-muted": "#C2AE98",
-    "footer-line": "#43352B"
+    "footer-line": "#43352B",
+    "footer-accent": "#A9B4E8",
+    "feature-card": "#3E4C8A",
+    "on-feature-card": "#FFF8EE",
+    "on-feature-card-accent": "#C9D0F2",
+    "on-feature-card-muted": "rgba(255,248,238,0.8)"
   },
   "dark": {
     "background": "#231B17",
@@ -54,10 +60,16 @@
     "accent-text": "#A9B4E8",
     "link": "#C9D0F2",
     "phone-ring": "#43352B",
+    "phone-bezel": "#1B1511",
     "footer": "#1B1511",
     "footer-ink": "#F7F1E8",
     "footer-muted": "#C2AE98",
-    "footer-line": "#43352B"
+    "footer-line": "#43352B",
+    "footer-accent": "#A9B4E8",
+    "feature-card": "#2C376A",
+    "on-feature-card": "#FFF8EE",
+    "on-feature-card-accent": "#C9D0F2",
+    "on-feature-card-muted": "rgba(255,248,238,0.8)"
   },
   "font": {
     "family": "Outfit",
@@ -248,6 +260,16 @@
       }
     }
   },
+  "pet": {
+    "avatars": [
+      "#DB9A5B",
+      "#8FA07C",
+      "#E2C79A",
+      "#C9B8A6",
+      "#B7C4D1",
+      "#D8C0D6"
+    ]
+  },
   "icons": [
     "help",
     "settings",
@@ -331,7 +353,9 @@
     "store",
     "wifi-off",
     "syringe",
-    "notification"
+    "notification",
+    "family",
+    "play"
   ],
   "product": {
     "id": "pawta",
@@ -452,6 +476,16 @@
       {
         "name": "ball-indigo-dark",
         "file": "products/pawta/mascots/ball-indigo-dark.svg",
+        "kind": "mascot"
+      },
+      {
+        "name": "pair-fallen-ball-light",
+        "file": "products/pawta/mascots/pair-fallen-ball-light.svg",
+        "kind": "mascot"
+      },
+      {
+        "name": "pair-fallen-ball-dark",
+        "file": "products/pawta/mascots/pair-fallen-ball-dark.svg",
         "kind": "mascot"
       },
       {

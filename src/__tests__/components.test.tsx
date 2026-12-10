@@ -156,3 +156,88 @@ describe('Koti: ProductIcon e ProductLogo', () => {
     expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
   });
 });
+
+describe('cartão de destaque (0.12.0)', () => {
+  it('Card feature, Kicker e CheckList no tom feature e Pill plus-inverse usam os tokens do cartão', () => {
+    const { container } = render(
+      <Card variant="feature">
+        <Kicker tone="feature">PDF</Kicker>
+        <Pill variant="plus-inverse">PLUS</Pill>
+        <CheckList tone="feature" items={['Vacinas']} />
+      </Card>,
+    );
+    expect(container.firstElementChild!.className).toContain('bg-feature-card text-on-feature-card');
+    expect(screen.getByText('PDF').className).toContain('text-on-feature-card-accent');
+    expect(screen.getByText('PLUS').className).toContain('bg-on-feature-card');
+    expect(screen.getByText('PLUS').className).toContain('text-feature-card');
+    expect(screen.getByRole('listitem').className).toContain('text-on-feature-card');
+    expect(container.querySelector('li svg')!.getAttribute('class')).toContain('text-on-feature-card-accent');
+  });
+});
+
+describe('arte sem style="" (CSP) e seguindo o contêiner', () => {
+  const noStyle = (html: string) => expect(html).not.toMatch(/\sstyle=/);
+
+  it('Mascot, AppIcon e Icon não emitem style', () => {
+    for (const ball of ['bounce', 'still', 'ground', 'none'] as const) {
+      const { container, unmount } = render(<Mascot ball={ball} />);
+      noStyle(container.innerHTML);
+      expect(container.querySelector('svg')).toHaveClass('toski-mascot');
+      unmount();
+    }
+    const { container } = render(
+      <>
+        <AppIcon />
+        <Icon name="play" />
+        <Icon name="family" />
+      </>,
+    );
+    noStyle(container.innerHTML);
+  });
+
+  it('ProductIcon, ProductMascot e ProductLogo não emitem style, em todas as variantes', () => {
+    const { container } = render(
+      <>
+        {(['light', 'dark', 'tinted', 'auto'] as const).map((v) => (
+          <ProductIcon key={v} product="pawta" variant={v} />
+        ))}
+        <ProductIcon product="koti" variant="auto" size={48} />
+        {(['pair', 'pair-base', 'pair-dog', 'pair-cat', 'pair-error', 'pair-fallen-ball', 'ball-indigo'] as const).map((art) => (
+          <ProductMascot key={art} product="pawta" art={art} />
+        ))}
+        <ProductMascot product="pawta" width={200} mode="dark" />
+        <ProductMascot product="pawta" width="60%" />
+        <ProductLogo product="koti" />
+        <ProductLogo product="koti" mode="light" width={120} />
+      </>,
+    );
+    noStyle(container.innerHTML);
+  });
+
+  it('a largura vai no atributo width do <svg>', () => {
+    const { container, rerender } = render(<ProductMascot product="pawta" width={200} mode="light" />);
+    expect(container.querySelector('svg')).toHaveAttribute('width', '200');
+    expect(container.firstElementChild).toHaveClass('inline-block');
+    rerender(<ProductMascot product="pawta" mode="light" />);
+    expect(container.querySelector('svg')).toHaveAttribute('width', '100%');
+    expect(container.firstElementChild).toHaveClass('block', 'w-full');
+  });
+
+  it('ProductIcon variant="auto" traz o claro e o escuro, com data-art', () => {
+    const { container } = render(<ProductIcon product="pawta" variant="auto" label="Pawta" />);
+    expect(container.querySelectorAll('[data-art]')).toHaveLength(2);
+    expect(container.querySelector('[data-art="light"] svg')).toHaveAttribute('width', '64');
+    const ids = [...container.querySelectorAll('[id]')].map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('a dupla do 404 tem a bolinha lilás do quadro Site404 nos dois modos', () => {
+    const { container } = render(<ProductMascot product="pawta" art="pair-fallen-ball" label="Cachorro e gato" />);
+    expect(container.querySelectorAll('[data-art]')).toHaveLength(2);
+    for (const m of ['light', 'dark']) {
+      const svg = container.querySelector(`[data-art="${m}"] svg`)!;
+      expect(svg.getAttribute('viewBox')).toBe('20 14 450 192');
+      expect(svg.querySelector('circle[cx="446"]')).toHaveAttribute('fill', '#A9B4E8');
+    }
+  });
+});

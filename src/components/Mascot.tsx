@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import { cx } from '../utils/cx';
 import { tokens } from '../generated/tokens';
 
@@ -14,17 +13,10 @@ export const mascotPaths = {
 
 /*
   Cores da Paçoca (marca Toski Labs). Não são tokens públicos desde a 0.5.3.
-  Variáveis locais, só dentro do <svg>: `light-dark()` segue o color-scheme (data-theme, prefers-color-scheme
-  ou o quadro claro/escuro do Storybook). No escuro o corpo ganha contorno creme e o focinho fica mais escuro.
+  Ficam na classe .toski-mascot (styles/tailwind.css), sem style="" (CSP): light-dark() segue o color-scheme
+  (data-theme, prefers-color-scheme ou o quadro claro/escuro do Storybook). No escuro o corpo ganha contorno creme e o
+  focinho fica mais escuro.
 */
-const outline = 'var(--mascot-outline)';
-const nose = 'var(--mascot-nose)';
-const ballOutline = 'var(--mascot-ball-outline)';
-const mascotVars = {
-  '--mascot-outline': 'light-dark(transparent, #F4E4CC)',
-  '--mascot-nose': 'light-dark(#231B17, #100C0A)',
-  '--mascot-ball-outline': 'light-dark(#EFDCC2, #F4E4CC)',
-} as CSSProperties;
 
 export interface MascotProps {
   /** Largura (px ou CSS). Padrão 100%. */
@@ -44,29 +36,23 @@ export function Mascot({ width = '100%', ball = 'bounce', label, className }: Ma
   const viewBox = ball === 'ground' ? '-40 -6 250 212' : '-6 -6 222 212';
   const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true as const };
   return (
-    <svg width={width} viewBox={viewBox} focusable="false" className={className} style={mascotVars} {...a11y}>
+    <svg width={width} viewBox={viewBox} focusable="false" className={cx('toski-mascot', className)} {...a11y}>
       {(ball === 'bounce' || ball === 'still') && (
         <g className={cx(ball === 'bounce' && 'toski-ball')} data-ball={ball}>
-          <circle cx="34" cy="168" r="16" fill={caramelo} strokeWidth="5" style={{ stroke: ballOutline }} />
-          <path d={mascotPaths.seam} fill="none" strokeWidth="2.5" strokeLinecap="round" style={{ stroke: ballOutline }} />
+          <circle cx="34" cy="168" r="16" fill={caramelo} strokeWidth="5" className="toski-mascot-ball-outline" />
+          <path d={mascotPaths.seam} fill="none" strokeWidth="2.5" strokeLinecap="round" className="toski-mascot-ball-outline" />
         </g>
       )}
       {ball === 'ground' && (
         <g opacity="0.55" data-ball="ground">
-          <circle cx="-18" cy="190" r="13" fill={caramelo} strokeWidth="4" style={{ stroke: 'var(--toski-background)' }} />
-          <path
-            d={mascotPaths.seamGround}
-            fill="none"
-            strokeWidth="2"
-            strokeLinecap="round"
-            style={{ stroke: 'var(--toski-background)' }}
-          />
+          <circle cx="-18" cy="190" r="13" fill={caramelo} strokeWidth="4" className="toski-mascot-ground" />
+          <path d={mascotPaths.seamGround} fill="none" strokeWidth="2" strokeLinecap="round" className="toski-mascot-ground" />
         </g>
       )}
-      <path d={mascotPaths.body} fill={ferrugem} strokeWidth="5" strokeLinejoin="round" style={{ stroke: outline }} />
+      <path d={mascotPaths.body} fill={ferrugem} strokeWidth="5" strokeLinejoin="round" className="toski-mascot-outline" />
       <path d={mascotPaths.ear} fill={ferrugem} stroke={creme} strokeWidth="4" strokeLinejoin="round" />
       <ellipse cx="96" cy="74" rx="4.4" ry="3" fill={creme} />
-      <ellipse cx="31" cy="88" rx="7" ry="6" style={{ fill: nose }} />
+      <ellipse cx="31" cy="88" rx="7" ry="6" className="toski-mascot-nose" />
     </svg>
   );
 }

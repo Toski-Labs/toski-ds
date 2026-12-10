@@ -31,6 +31,9 @@ export function usePalette(): string | undefined {
 export function themeVars(mode: Mode, product?: string): CSSProperties {
   const vars: Record<string, string> = { colorScheme: mode };
   for (const c of themedColors('web', product)) vars[`--toski-${c.name}`] = c[mode];
+  // Arte de produto (data-art): a versão do modo do quadro, como o tokens.css faz em cada data-theme.
+  vars['--toski-art-light'] = mode === 'light' ? 'block' : 'none';
+  vars['--toski-art-dark'] = mode === 'light' ? 'none' : 'block';
   return vars as CSSProperties;
 }
 

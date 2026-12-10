@@ -795,6 +795,16 @@
         "kind": "mascot"
       },
       {
+        "name": "dupla-bolinha-caida-claro",
+        "file": "products/pawta/mascots/pair-fallen-ball-light.svg",
+        "kind": "mascot"
+      },
+      {
+        "name": "dupla-bolinha-caida-escuro",
+        "file": "products/pawta/mascots/pair-fallen-ball-dark.svg",
+        "kind": "mascot"
+      },
+      {
         "name": "pawta-icone-noite",
         "file": "products/pawta/icon-alt/pawta-icon-night.svg",
         "kind": "icon-alt"

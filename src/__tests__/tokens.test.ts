@@ -57,7 +57,8 @@ describe('temas de produto', () => {
     for (const id of themeIds) {
       for (const platform of ['web', 'mobile'] as const) {
         const base = platformColors(platform);
-        const touched = themedColors(platform, id).filter((c, i) => c.light !== base[i].light || c.dark !== base[i].dark);
+        // as cores só do produto (themes.<id>.web.color) vêm depois das da base e contam como tocadas
+        const touched = themedColors(platform, id).filter((c, i) => !base[i] || c.light !== base[i].light || c.dark !== base[i].dark);
         for (const c of touched) expect(c.name).not.toMatch(/^(background|surface|ink|muted|line|critical|success|textPrimary|textSecondary|border|avatarUser)/);
       }
     }
@@ -343,5 +344,117 @@ describe('component.radius', () => {
     expect(errors).toHaveLength(1);
     expect(errors[0]).toContain('size.component.button.large.radius');
     expect(errors[0]).toContain('"button"');
+  });
+});
+
+describe('0.12.0: web dos sites', () => {
+  const css = (file: string) => readFileSync(join(__dirname, '../../build/css', file), 'utf8');
+
+  it('cartão de destaque com tema: base, Pawta e Koti (D4: base e Koti caem no creme)', () => {
+    expect(colorValue('web', 'feature-card', 'light')).toBe('#A9541F');
+    expect(colorValue('web', 'feature-card', 'dark')).toBe('#7E3C14');
+    expect(colorValue('web', 'feature-card', 'light', 'pawta')).toBe('#3E4C8A');
+    expect(colorValue('web', 'feature-card', 'dark', 'pawta')).toBe('#2C376A');
+    expect(colorValue('web', 'feature-card', 'dark', 'koti')).toBe('#5E2F55');
+    expect(colorValue('web', 'on-feature-card-accent', 'light', 'pawta')).toBe('#C9D0F2');
+    expect(colorValue('web', 'on-feature-card-muted', 'dark', 'pawta')).toBe('rgba(255,248,238,0.8)');
+    for (const theme of [undefined, 'koti']) {
+      for (const name of ['on-feature-card-accent', 'on-feature-card-muted']) {
+        expect(colorValue('web', name, 'light', theme)).toBe(colorValue('web', 'on-feature-card', 'light', theme));
+      }
+    }
+  });
+
+  it('rodapé e moldura do celular', () => {
+    expect(colorValue('web', 'phone-bezel', 'light')).toBe('#1B1511');
+    expect(colorValue('web', 'phone-bezel', 'dark')).toBe('#1B1511');
+    expect(colorValue('web', 'footer-accent', 'dark')).toBe('#DB9A5B');
+    expect(colorValue('web', 'footer-accent', 'light', 'pawta')).toBe('#A9B4E8');
+    expect(colorValue('web', 'footer-accent', 'light', 'koti')).toBe('#D9A6CC');
+  });
+
+  it('as cores novas são só da web: o app não recebe nada', () => {
+    for (const file of ['app-tokens.json', 'app-tokens.pawta.json', 'app-tokens.koti.json']) {
+      const app = JSON.parse(readFileSync(join(__dirname, '../../build/json', file), 'utf8'));
+      for (const name of ['featureCard', 'onFeatureCard', 'phoneBezel', 'footerAccent', 'tagList', 'feature-card']) {
+        expect(app.color).not.toHaveProperty(name);
+      }
+    }
+    expect(platformColors('mobile').map((c) => c.name)).not.toContain('feature-card');
+  });
+
+  it('avatares dos pets na web, com o carvão legível em cada um', () => {
+    expect(css('tokens.css')).toContain('--toski-pet-avatar-2: #8FA07C;');
+    expect(css('theme.css')).toContain('--color-pet-avatar-6: var(--toski-pet-avatar-6);');
+    for (const avatar of mobile.pet.avatars) expect(contrastRatio(mobile.pet.onAvatar, avatar)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('cores só do Koti (selos e membros) ficam em themes/koti.css, nunca na base', () => {
+    const koti = css('themes/koti.css');
+    expect(koti).toContain('--toski-tag-list: #7A3F6E;');
+    expect(koti).toContain('--toski-tag-chore-bg: #E3EBDD;');
+    expect(koti).toContain('--toski-member-ameixa-claro: #D9A6CC;');
+    expect(koti).toContain('--color-tag-bill: var(--toski-tag-bill);');
+    expect(koti).toContain('--color-member-ameixa-claro: var(--toski-member-ameixa-claro);');
+    for (const file of ['tokens.css', 'theme.css', 'themes/pawta.css']) {
+      expect(css(file)).not.toContain('tag-list');
+      expect(css(file)).not.toContain('member-');
+    }
+    // D7: no escuro os três selos usam o mesmo par
+    for (const tag of ['tag-list', 'tag-chore', 'tag-bill']) {
+      expect(colorValue('web', tag, 'dark', 'koti')).toBe('#231B17');
+      expect(colorValue('web', `${tag}-bg`, 'dark', 'koti')).toBe('#D9A6CC');
+    }
+    const web = JSON.parse(readFileSync(join(__dirname, '../../build/json/web.koti.json'), 'utf8'));
+    expect(web.light['tag-list-bg']).toBe('#F0E1EC');
+    expect(() => colorValue('web', 'tag-list', 'light')).toThrow('não existe');
+    expect(() => colorValue('web', 'tag-list', 'light', 'pawta')).toThrow('não existe');
+  });
+
+  it('tema de produto e claro/escuro num elemento (data-product e data-theme fora do <html>)', () => {
+    const tokens = css('tokens.css');
+    expect(tokens).toMatch(/\n\[data-theme="light"\] \{\n {2}color-scheme: light;\n {2}--toski-background: #F7F1E8;/);
+    expect(tokens).toMatch(/\n\[data-theme="dark"\] \{\n {2}color-scheme: dark;\n {2}--toski-background: #231B17;/);
+    expect(tokens).toContain('--toski-art-light: block;');
+    const pawta = css('themes/pawta.css');
+    expect(pawta).toContain(':root[data-product="pawta"] {'); // o de sempre continua
+    expect(pawta).toContain('\n[data-product="pawta"] {\n');
+    expect(pawta).toContain(':root[data-theme="dark"] [data-product="pawta"] {');
+    expect(pawta).toContain(':root:not([data-theme="light"]) [data-product="pawta"] {');
+    expect(pawta).toContain(':root [data-theme="light"] [data-product="pawta"] {');
+    expect(pawta).toContain(':root[data-product="pawta"] [data-theme="dark"],');
+    // D2: o tint do tema por elemento é o do DS (o card da Toski troca o tint no próprio site)
+    expect(pawta).not.toContain('--toski-tint');
+    const tailwind = readFileSync(join(__dirname, '../../styles/tailwind.css'), 'utf8');
+    expect(tailwind).toContain('display: var(--toski-art-light, block) !important;');
+    expect(tailwind).not.toContain(':root[data-theme="dark"] [data-art');
+  });
+});
+
+describe('0.12.0: medidas de componentes do app', () => {
+  it('saem em mobile.json e no Swift, com raios que existem', () => {
+    const json = JSON.parse(readFileSync(join(__dirname, '../../build/json/mobile.json'), 'utf8'));
+    expect(json.component.devBadge.compact).toEqual({ height: 14, fontSize: 9, horizontalPadding: 7, tracking: 0.08 });
+    expect(json.component.choiceRow).toMatchObject({ radius: 'surface', markerSide: 22, markerDot: 10, selectedRing: 2 });
+    expect(json.component.pausedCard.resumeButton).toEqual({ height: 44, radius: 'surface', fontSize: 15, gap: 8, playSize: 14 });
+    expect(json.component.button.dangerBusy).toMatchObject({ opacity: 0.6, ringSide: 18 });
+    expect(validateComponentRadii()).toEqual([]);
+    const swift = readFileSync(join(__dirname, '../../build/swift/ToskiTokens.swift'), 'utf8');
+    expect(swift).toContain('public enum DevBadge {');
+    expect(swift).toContain('public enum ProviderButton {');
+    // o sync:app não leva o component: o app-tokens não muda
+    const app = JSON.parse(readFileSync(join(__dirname, '../../build/json/app-tokens.pawta.json'), 'utf8'));
+    expect(app).not.toHaveProperty('component');
+  });
+});
+
+describe('0.12.0: arte do 404 do Pawta', () => {
+  it('pair-fallen-ball vai ao app como dupla-bolinha-caida', () => {
+    const names = themes.pawta.assets.map((x) => x.mobile);
+    expect(names).toEqual(expect.arrayContaining(['dupla-bolinha-caida-claro', 'dupla-bolinha-caida-escuro']));
+    const light = readFileSync(join(__dirname, '../../products/pawta/mascots/pair-fallen-ball-light.svg'), 'utf8');
+    const dark = readFileSync(join(__dirname, '../../products/pawta/mascots/pair-fallen-ball-dark.svg'), 'utf8');
+    expect(light).toContain('fill="#A9B4E8" stroke="#F7F1E8"');
+    expect(dark).toContain('fill="#A9B4E8" stroke="#231B17"');
   });
 });

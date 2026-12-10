@@ -6,8 +6,8 @@ const meta = {
   title: 'Componentes/Pill',
   component: Pill,
   args: { children: 'Em desenvolvimento', variant: 'status' },
-  argTypes: { variant: { control: 'inline-radio', options: ['status', 'outline', 'tag', 'plus'] } },
-  parameters: { docs: { description: { component: 'Etiqueta não interativa: status, outline, tag e plus.' } } },
+  argTypes: { variant: { control: 'inline-radio', options: ['status', 'outline', 'tag', 'plus', 'plus-inverse'] } },
+  parameters: { docs: { description: { component: 'Etiqueta não interativa: status, outline, tag, plus e plus-inverse (sobre o Card feature).' } } },
 } satisfies Meta<typeof Pill>;
 
 export default meta;
@@ -20,6 +20,11 @@ export const Tag: Story = {
   decorators: [(S) => <div className="rounded-card bg-surface p-6"><S /></div>],
 };
 export const Plus: Story = { args: { variant: 'plus', children: 'PLUS' } };
+export const PlusInverse: Story = {
+  name: 'Plus invertido',
+  args: { variant: 'plus-inverse', children: 'PLUS' },
+  decorators: [(S) => <div className="rounded-panel bg-feature-card p-6"><S /></div>],
+};
 
 export const LightAndDarkStory: Story = {
   name: 'Claro e escuro',

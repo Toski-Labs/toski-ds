@@ -1,6 +1,7 @@
 /* Gerado por scripts/build-tokens.ts a partir de tokens/tokens.json. Não edite à mão. */
-/* Tema de produto: Koti. Só troca o destaque; o resto vem de tokens.css.
-   Uso: @import "@toski-labs/ds/themes/koti.css"; e <html data-product="koti"> */
+/* Tema de produto: Koti. Só troca o destaque (e o que só o Koti tem); o resto vem de tokens.css.
+   Uso: @import "@toski-labs/ds/themes/koti.css"; e <html data-product="koti">,
+   ou data-product="koti" num elemento (um card): o tema vale só dentro dele. */
 
 :root[data-product="koti"] {
   --toski-tint: #F0E1EC;
@@ -10,6 +11,14 @@
   --toski-on-accent: #FFF8EE;
   --toski-accent-text: #7A3F6E;
   --toski-link: #5E2F55;
+  --toski-footer-accent: #D9A6CC;
+  --toski-feature-card: #7A3F6E;
+  --toski-tag-list: #7A3F6E;
+  --toski-tag-list-bg: #F0E1EC;
+  --toski-tag-chore: #3F6E3B;
+  --toski-tag-chore-bg: #E3EBDD;
+  --toski-tag-bill: #94481A;
+  --toski-tag-bill-bg: #FBEFDF;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -21,6 +30,14 @@
     --toski-on-accent: #231B17;
     --toski-accent-text: #D9A6CC;
     --toski-link: #E8C2DD;
+    --toski-footer-accent: #D9A6CC;
+    --toski-feature-card: #5E2F55;
+    --toski-tag-list: #231B17;
+    --toski-tag-list-bg: #D9A6CC;
+    --toski-tag-chore: #231B17;
+    --toski-tag-chore-bg: #D9A6CC;
+    --toski-tag-bill: #231B17;
+    --toski-tag-bill-bg: #D9A6CC;
   }
 }
 
@@ -32,4 +49,131 @@
   --toski-on-accent: #231B17;
   --toski-accent-text: #D9A6CC;
   --toski-link: #E8C2DD;
+  --toski-footer-accent: #D9A6CC;
+  --toski-feature-card: #5E2F55;
+  --toski-tag-list: #231B17;
+  --toski-tag-list-bg: #D9A6CC;
+  --toski-tag-chore: #231B17;
+  --toski-tag-chore-bg: #D9A6CC;
+  --toski-tag-bill: #231B17;
+  --toski-tag-bill-bg: #D9A6CC;
+}
+
+/* Tema de produto num elemento, seguindo o claro/escuro da página */
+[data-product="koti"] {
+  --toski-member-ameixa-claro: #D9A6CC;
+  --toski-member-caramelo: #DB9A5B;
+  --toski-member-salvia: #8FA876;
+  --toski-member-azulejo: #7CC6C4;
+  --toski-member-coral: #E08A7A;
+  --toski-tint: #F0E1EC;
+  --toski-hero: #E8D2E1;
+  --toski-accent: #7A3F6E;
+  --toski-accent-hover: #5E2F55;
+  --toski-on-accent: #FFF8EE;
+  --toski-accent-text: #7A3F6E;
+  --toski-link: #5E2F55;
+  --toski-footer-accent: #D9A6CC;
+  --toski-feature-card: #7A3F6E;
+  --toski-tag-list: #7A3F6E;
+  --toski-tag-list-bg: #F0E1EC;
+  --toski-tag-chore: #3F6E3B;
+  --toski-tag-chore-bg: #E3EBDD;
+  --toski-tag-bill: #94481A;
+  --toski-tag-bill-bg: #FBEFDF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-product="koti"] {
+    --toski-tint: #3A2436;
+    --toski-hero: #46293F;
+    --toski-accent: #D9A6CC;
+    --toski-accent-hover: #E8C2DD;
+    --toski-on-accent: #231B17;
+    --toski-accent-text: #D9A6CC;
+    --toski-link: #E8C2DD;
+    --toski-footer-accent: #D9A6CC;
+    --toski-feature-card: #5E2F55;
+    --toski-tag-list: #231B17;
+    --toski-tag-list-bg: #D9A6CC;
+    --toski-tag-chore: #231B17;
+    --toski-tag-chore-bg: #D9A6CC;
+    --toski-tag-bill: #231B17;
+    --toski-tag-bill-bg: #D9A6CC;
+  }
+}
+
+:root[data-theme="dark"] [data-product="koti"] {
+  --toski-tint: #3A2436;
+  --toski-hero: #46293F;
+  --toski-accent: #D9A6CC;
+  --toski-accent-hover: #E8C2DD;
+  --toski-on-accent: #231B17;
+  --toski-accent-text: #D9A6CC;
+  --toski-link: #E8C2DD;
+  --toski-footer-accent: #D9A6CC;
+  --toski-feature-card: #5E2F55;
+  --toski-tag-list: #231B17;
+  --toski-tag-list-bg: #D9A6CC;
+  --toski-tag-chore: #231B17;
+  --toski-tag-chore-bg: #D9A6CC;
+  --toski-tag-bill: #231B17;
+  --toski-tag-bill-bg: #D9A6CC;
+}
+
+/* Claro ou escuro forçado num elemento (data-theme) dentro do produto, no próprio elemento do produto ou em volta dele */
+:root[data-product="koti"] [data-theme="light"],
+:root [data-product="koti"] [data-theme="light"],
+:root [data-product="koti"][data-theme="light"],
+:root [data-theme="light"] [data-product="koti"] {
+  --toski-tint: #F0E1EC;
+  --toski-hero: #E8D2E1;
+  --toski-accent: #7A3F6E;
+  --toski-accent-hover: #5E2F55;
+  --toski-on-accent: #FFF8EE;
+  --toski-accent-text: #7A3F6E;
+  --toski-link: #5E2F55;
+  --toski-footer-accent: #D9A6CC;
+  --toski-feature-card: #7A3F6E;
+  --toski-tag-list: #7A3F6E;
+  --toski-tag-list-bg: #F0E1EC;
+  --toski-tag-chore: #3F6E3B;
+  --toski-tag-chore-bg: #E3EBDD;
+  --toski-tag-bill: #94481A;
+  --toski-tag-bill-bg: #FBEFDF;
+}
+
+:root[data-product="koti"] [data-theme="dark"],
+:root [data-product="koti"] [data-theme="dark"],
+:root [data-product="koti"][data-theme="dark"],
+:root [data-theme="dark"] [data-product="koti"] {
+  --toski-tint: #3A2436;
+  --toski-hero: #46293F;
+  --toski-accent: #D9A6CC;
+  --toski-accent-hover: #E8C2DD;
+  --toski-on-accent: #231B17;
+  --toski-accent-text: #D9A6CC;
+  --toski-link: #E8C2DD;
+  --toski-footer-accent: #D9A6CC;
+  --toski-feature-card: #5E2F55;
+  --toski-tag-list: #231B17;
+  --toski-tag-list-bg: #D9A6CC;
+  --toski-tag-chore: #231B17;
+  --toski-tag-chore-bg: #D9A6CC;
+  --toski-tag-bill: #231B17;
+  --toski-tag-bill-bg: #D9A6CC;
+}
+
+@theme inline {
+  --color-tag-list: var(--toski-tag-list);
+  --color-tag-list-bg: var(--toski-tag-list-bg);
+  --color-tag-chore: var(--toski-tag-chore);
+  --color-tag-chore-bg: var(--toski-tag-chore-bg);
+  --color-tag-bill: var(--toski-tag-bill);
+  --color-tag-bill-bg: var(--toski-tag-bill-bg);
+  --color-member-ameixa-claro: var(--toski-member-ameixa-claro);
+  --color-member-caramelo: var(--toski-member-caramelo);
+  --color-member-salvia: var(--toski-member-salvia);
+  --color-member-azulejo: var(--toski-member-azulejo);
+  --color-member-coral: var(--toski-member-coral);
 }

@@ -206,6 +206,8 @@ export interface ThemeDef {
   color: Record<string, LM>;
   /** Cores só do app (nome do app). */
   mobileColor: Record<string, LM>;
+  /** Cores só deste produto, só na web (themes.<id>.web.color): nunca têm nome da base. */
+  webColor: Record<string, LM & { description: string }>;
   blackFriday: Record<string, string>;
   mascots?: Record<string, unknown>;
   members?: Record<string, MemberColor>;
@@ -221,6 +223,7 @@ interface RawTheme {
   brand: Record<string, { value: string; description: string }>;
   color: Record<string, LM>;
   mobile: { color: Record<string, LM>; blackFriday: Record<string, string> };
+  web?: { color?: Record<string, unknown> };
   mascots?: Record<string, unknown>;
   members?: Record<string, unknown>;
   assets: ThemeAsset[];
@@ -247,6 +250,7 @@ export const themes: Record<string, ThemeDef> = Object.fromEntries(
       brand: Object.entries(t.brand).map(([name, b]) => ({ name, ...b })),
       color: t.color,
       mobileColor: t.mobile.color,
+      webColor: withoutNotes<Record<string, LM & { description: string }>>(t.web?.color ?? {}),
       blackFriday: t.mobile.blackFriday,
       mascots: t.mascots,
       members,
@@ -267,6 +271,11 @@ export function validateThemes(): string[] {
       if (!allowed.color.includes(name)) errors.push(`${t.id}: "${name}" não é permitido em color`);
       if (!web.has(name)) errors.push(`${t.id}: o token "${name}" não existe na base`);
       if (!v.light || !v.dark) errors.push(`${t.id}: "${name}" precisa de light e dark`);
+    }
+    for (const [name, v] of Object.entries(t.webColor)) {
+      if (web.has(name)) errors.push(`${t.id}: web.color.${name} já existe na base (cor só do produto precisa de nome próprio)`);
+      if (Object.keys(t.color).includes(name)) errors.push(`${t.id}: web.color.${name} repete um nome de color`);
+      if (!v.light || !v.dark) errors.push(`${t.id}: web.color.${name} precisa de light e dark`);
     }
     for (const [name, v] of Object.entries(t.mobileColor)) {
       if (!allowed.mobile.includes(name)) errors.push(`${t.id}: "${name}" não é permitido em mobile.color`);
@@ -293,13 +302,23 @@ function applyTheme(platform: Platform, themeId: string): ColorToken[] {
   const base = platformColors(platform);
   const t = themeById(themeId);
   const over: Record<string, LM> = platform === 'web' ? t.color : { ...t.color, ...t.mobileColor };
-  return base.map((c) => {
+  const themed = base.map((c) => {
     const key = c.webName ?? c.name;
     const o = over[key];
     if (!o) return c;
     const text = (rawThemes.$descriptions as Record<string, { web: string; mobile: string }>)[key]?.[platform];
     return { ...c, light: o.light, dark: o.dark, description: text ?? c.description };
   });
+  if (platform !== 'web') return themed;
+  // Cores só do produto (web): entram depois das da base, só neste tema.
+  const own = Object.entries(t.webColor).map(([name, v]) => ({
+    name,
+    light: v.light,
+    dark: v.dark,
+    description: v.description,
+    scope: 'web' as const,
+  }));
+  return [...themed, ...own];
 }
 
 /** Paleta sobre as cores já com o tema. A paleta vem depois do tema e vence nos tokens de palettes.$allowed. */
@@ -328,7 +347,9 @@ export function themedColors(platform: Platform, themeId?: string, paletteId?: s
 /** Nomes (da plataforma) dos tokens que o tema sobrescreve. */
 export function themeOverrides(platform: Platform, themeId: string): ColorToken[] {
   const t = themeById(themeId);
-  const keys = new Set(platform === 'web' ? Object.keys(t.color) : [...Object.keys(t.color), ...Object.keys(t.mobileColor)]);
+  const keys = new Set(
+    platform === 'web' ? [...Object.keys(t.color), ...Object.keys(t.webColor)] : [...Object.keys(t.color), ...Object.keys(t.mobileColor)],
+  );
   return themedColors(platform, themeId).filter((c) => keys.has(c.webName ?? c.name));
 }
 
@@ -491,6 +512,9 @@ export function themeContrastReport(themeId: string): ContrastResult[] {
       ...expand(p, extra[p].large, 'large', themeId),
     );
   }
+  // Pares das cores só deste produto (contrast.themeOnly.<id>), só na web.
+  const own = (raw.contrast as unknown as { themeOnly?: Record<string, { web?: { text: PairList; large: PairList } }> }).themeOnly?.[themeId]?.web;
+  if (own) out.push(...expand('web', own.text, 'text', themeId), ...expand('web', own.large, 'large', themeId));
   const members = themeById(themeId).members;
   if (members) {
     const surfaces = ['background', 'surface', 'tint', 'heroBackground'];
@@ -583,8 +607,10 @@ export interface IconEntry {
   id: string;
   web: string;
   mobile?: string;
+  /** true = ícone cheio (fill = currentColor, sem traço). O SVG precisa ter fill; o build confere. */
+  fill?: boolean;
 }
 
 export const iconEntries: IconEntry[] = Object.entries(iconManifest as Record<string, unknown>)
   .filter(([k]) => !k.startsWith('$'))
-  .map(([id, v]) => ({ id, ...(v as { web: string; mobile?: string }) }));
+  .map(([id, v]) => ({ id, ...(v as { web: string; mobile?: string; fill?: boolean }) }));

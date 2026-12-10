@@ -51,6 +51,26 @@ describe('ícones', () => {
     expect(iconData.weight.shapes[0].d).toBe('M5 20h14 M12 4v16 M6 8l-3 6a3 3 0 0 0 6 0z M18 8l-3 6a3 3 0 0 0 6 0z M6 8h12');
   });
 
+  it('ícones da 0.12.0: família (venda dura) e play cheio (remédio pausado), com o tamanho e o traço do quadro', () => {
+    expect(iconData.family.mobile).toBe('familia');
+    expect(iconData.family.size).toBe(20);
+    expect(iconData.family.stroke).toBe(2);
+    expect(iconData.family.filled).toBe(false);
+    expect(iconData.family.shapes[0].d).toBe('M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6 M17 11a2.5 2.5 0 1 0 0-5 M17 14c2.5 0 4.5 2 4.5 5');
+    expect(iconData.play.mobile).toBe('play');
+    expect(iconData.play.size).toBe(14);
+    expect(iconData.play.filled).toBe(true);
+    expect(iconData.play.shapes[0].d).toBe('M8 5v14l11-7z');
+    const { container } = render(<Icon name="play" />);
+    expect(container.querySelector('svg')!.getAttribute('fill')).toBe('currentColor');
+    expect(container.querySelector('svg')!.getAttribute('stroke')).toBe('none');
+  });
+
+  it('"fill": true no manifesto bate com o SVG', () => {
+    for (const entry of iconEntries) expect(iconData[entry.web as keyof typeof iconData].filled, entry.id).toBe(!!entry.fill);
+    expect(iconEntries.filter((i) => i.fill).map((i) => i.id).sort()).toEqual(['mais-opcoes', 'play']);
+  });
+
   it('ícone de traço usa currentColor', () => {
     const { container } = render(<Icon name="vaccine" stroke={2} />);
     const svg = container.querySelector('svg')!;

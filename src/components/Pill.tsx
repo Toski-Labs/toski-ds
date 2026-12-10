@@ -1,12 +1,13 @@
 import type { HTMLAttributes } from 'react';
 import { cx } from '../utils/cx';
 
-export type PillVariant = 'status' | 'outline' | 'tag' | 'plus';
+export type PillVariant = 'status' | 'outline' | 'tag' | 'plus' | 'plus-inverse';
 
 export interface PillProps extends HTMLAttributes<HTMLSpanElement> {
   /**
    * status = fundo tint com bolinha de destaque ("Em desenvolvimento") ·
-   * outline = só borda ("iPhone · iOS 18+") · tag = etiqueta de recurso · plus = etiqueta PLUS
+   * outline = só borda ("iPhone · iOS 18+") · tag = etiqueta de recurso · plus = etiqueta PLUS ·
+   * plus-inverse = etiqueta PLUS sobre o Card variant="feature" (fundo creme, letra na cor do cartão)
    */
   variant?: PillVariant;
 }
@@ -16,6 +17,7 @@ const styles: Record<PillVariant, string> = {
   outline: 'h-8 rounded-full border border-line px-3.5 text-sm font-medium text-muted',
   tag: 'h-8 rounded-[10px] bg-background px-3 text-sm text-ink',
   plus: 'h-[26px] rounded-full bg-accent px-2.5 text-xs font-semibold tracking-[0.04em] text-on-accent',
+  'plus-inverse': 'h-[26px] rounded-full bg-on-feature-card px-2.5 text-xs font-semibold tracking-[0.04em] text-feature-card',
 };
 
 /** Etiqueta não interativa. */

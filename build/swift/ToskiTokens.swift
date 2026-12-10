@@ -9,6 +9,7 @@ import CoreGraphics
 
 /// Medidas dos componentes do app (pt). Toque mínimo de 44 pt mesmo quando o desenho é menor. Raios por nome de ToskiRadius.
 public enum ToskiComponent {
+    /// Botão de perigo ocupado (Excluir conta): os botões a 60 % (não os 50 % do desabilitado), sem toque, e o anel que gira antes do "Excluindo…" (borda onCritical a 35 % com um quarto em background).
     public enum Button {
         public enum Large {
             public static let height: CGFloat = 54
@@ -28,6 +29,13 @@ public enum ToskiComponent {
         }
         public enum LinkSmall {
             public static let fontSize: CGFloat = 14
+        }
+        public enum DangerBusy {
+            public static let opacity: CGFloat = 0.6
+            public static let ringSide: CGFloat = 18
+            public static let ringStroke: CGFloat = 2.5
+            public static let ringTrackOpacity: CGFloat = 0.35
+            public static let gap: CGFloat = 10
         }
     }
     public enum Pill {
@@ -67,18 +75,31 @@ public enum ToskiComponent {
             public static let fontSize: CGFloat = 14
         }
     }
+    /// Linha da tela do Modo dev (NxAj7Dev): solta, sem cartão nem filete; nome 16, valor 15 em textSecondary e a seta.
     public enum Row {
         public static let height: CGFloat = 50
         public static let heightWithIcon: CGFloat = 48
         public static let iconSide: CGFloat = 30
         public static let gap: CGFloat = 8
+        public enum DevMode {
+            public static let height: CGFloat = 48
+            public static let gap: CGFloat = 12
+            public static let nameFontSize: CGFloat = 16
+            public static let valueFontSize: CGFloat = 15
+        }
     }
+    /// Regra: nos tamanhos de acessibilidade do Dynamic Type o rótulo vai em cima e o controle embaixo, e o texto quebra por palavras inteiras. No tamanho normal a linha não muda.
     public enum FormRow {
         public static let height: CGFloat = 50
         public static let heightWithSubtitle: CGFloat = 58
         public static let verticalPadding: CGFloat = 10
         public static let subtitleFontSize: CGFloat = 12.5
         public static let valueButtonHeight: CGFloat = 36
+        public enum AccessibilityStack {
+            public static let spacing: CGFloat = 4
+            public static let verticalPadding: CGFloat = 8
+            public static let minHeight: CGFloat = 52
+        }
     }
     public enum Segmented {
         public static let itemHeight: CGFloat = 38
@@ -127,6 +148,141 @@ public enum ToskiComponent {
         public static let discSide: CGFloat = 200
         public static let fallenBallWidth: CGFloat = 168
         public static let ballSide: CGFloat = 37
+    }
+    /// Selo DEV (DevMode.dc.html): pílula em devBg com o texto em devFg, 700. regular = topo da tela do Modo dev; compact = na barra de status, enquanto um ajuste do Modo dev está ligado; nova = tela do Modo dev da Nova XP (NxAj7Dev), em neutralFill com o texto em textPrimary.
+    public enum DevBadge {
+        public enum Regular {
+            public static let height: CGFloat = 26
+            public static let fontSize: CGFloat = 12
+            public static let horizontalPadding: CGFloat = 10
+            public static let tracking: CGFloat = 0.08
+        }
+        public enum Compact {
+            public static let height: CGFloat = 14
+            public static let fontSize: CGFloat = 9
+            public static let horizontalPadding: CGFloat = 7
+            public static let tracking: CGFloat = 0.08
+        }
+        public enum Nova {
+            public static let height: CGFloat = 20
+            public static let fontSize: CGFloat = 11
+            public static let horizontalPadding: CGFloat = 7
+            public static let tracking: CGFloat = 0.06
+        }
+    }
+    /// Valor com seta que abre um menu do sistema (linha "Repete" do Novo remédio, Formularios.dc.html): texto em textSecondary, chevron à direita.
+    public enum LinkMenu {
+        public static let fontSize: CGFloat = 15
+        public static let gap: CGFloat = 4
+        public static let chevronSize: CGFloat = 16
+        public static let chevronStroke: CGFloat = 2.2
+        public static let minHeight: CGFloat = 44
+    }
+    /// Botão de baixo de uma lista ("Adicionar horário" do Novo remédio): o ícone + e o texto 600 em accent, à esquerda, sem borda.
+    public enum AddRowButton {
+        public static let iconSize: CGFloat = 16
+        public static let iconStroke: CGFloat = 2.4
+        public static let fontSize: CGFloat = 16
+        public static let gap: CGFloat = 6
+        public static let minHeight: CGFloat = 44
+    }
+    /// Valor estático de uma linha de formulário (stat(...) do Formularios.dc.html: "Começou", "De", "Qual"): texto em textSecondary, à direita, sem botão.
+    public enum StaticValue {
+        public static let fontSize: CGFloat = 15
+    }
+    /// Cartão de escolha única com título e apoio (folha "Excluir", Nova XP): vidro; marcado, fundo neutralFill com o anel de 2 em textPrimary e o miolo do marcador cheio.
+    public enum ChoiceRow {
+        public static let radius = "surface"
+        public static let horizontalPadding: CGFloat = 16
+        public static let verticalPadding: CGFloat = 12
+        public static let gap: CGFloat = 12
+        public static let markerSide: CGFloat = 22
+        public static let markerStroke: CGFloat = 2
+        public static let markerDot: CGFloat = 10
+        public static let textSpacing: CGFloat = 2
+        public static let titleFontSize: CGFloat = 16
+        public static let subtitleFontSize: CGFloat = 14
+        public static let subtitleLineHeight: CGFloat = 1.35
+        public static let selectedRing: CGFloat = 2
+    }
+    /// Campo de telefone com o botão do país antes do número (Formularios.dc.html, phone(...), Nova XP): botão de vidro com a sigla numa cápsula neutralFill, o código 600 e a seta. Em tamanhos de acessibilidade o botão e o número empilham.
+    public enum PhoneField {
+        public static let gap: CGFloat = 8
+        public enum CountryButton {
+            public static let height: CGFloat = 50
+            public static let radius = "surface"
+            public static let leadingPadding: CGFloat = 10
+            public static let trailingPadding: CGFloat = 12
+            public static let gap: CGFloat = 8
+            public static let codeFontSize: CGFloat = 16
+            public static let chevronSize: CGFloat = 14
+            public static let chevronStroke: CGFloat = 2.2
+        }
+        public enum CountryBadge {
+            public static let height: CGFloat = 24
+            public static let fontSize: CGFloat = 11
+            public static let horizontalPadding: CGFloat = 7
+            public static let tracking: CGFloat = 0.04
+        }
+    }
+    /// Folha "País do telefone" (Formularios.dc.html, contatoPais): título e X, busca, "Mais usados" e "Todos os países".
+    public enum CountrySheet {
+        public static let spacing: CGFloat = 14
+    }
+    /// Linha de país da folha "País do telefone": sigla numa cápsula neutralFill, nome, código em textSecondary e o marcador redondo.
+    public enum CountryRow {
+        public static let height: CGFloat = 52
+        public static let gap: CGFloat = 12
+        public static let badgeWidth: CGFloat = 36
+        public static let badgeHeight: CGFloat = 24
+        public static let badgeFontSize: CGFloat = 11
+        public static let nameFontSize: CGFloat = 16
+        public static let dialCodeFontSize: CGFloat = 15
+    }
+    /// Remédio pausado na lista de Remédios (NxParte22): sem cartão; ícone de pausa num círculo neutralFill, nome 16/600 com "· Pausado" em textSecondary, barra de progresso em textSecondary sobre neutralFill e o botão de vidro "Retomar tratamento" com o play cheio.
+    public enum PausedCard {
+        public static let iconCircle: CGFloat = 44
+        public static let iconSize: CGFloat = 20
+        public static let iconStroke: CGFloat = 1.9
+        public static let titleSpacing: CGFloat = 3
+        public static let contentInset: CGFloat = 58
+        public static let progressGap: CGFloat = 10
+        public static let progressLabelFontSize: CGFloat = 14
+        public enum ResumeButton {
+            public static let height: CGFloat = 44
+            public static let radius = "surface"
+            public static let fontSize: CGFloat = 15
+            public static let gap: CGFloat = 8
+            public static let playSize: CGFloat = 14
+        }
+    }
+    /// Botão do bloco "Feedback" de Ajuda e feedback (Nova XP): vidro, cresce com texto grande; ícone em accent em cima e o texto 500 embaixo.
+    public enum FeedbackButton {
+        public static let minHeight: CGFloat = 84
+        public static let radius = "surface"
+        public static let iconSize: CGFloat = 22
+        public static let fontSize: CGFloat = 14
+        public static let lineHeight: CGFloat = 1.2
+        public static let spacing: CGFloat = 6
+        public static let horizontalPadding: CGFloat = 6
+    }
+    /// Botão de provedor de login (NxLogin; o do Google na parte 40). Só as medidas: as cores e os logotipos seguem as diretrizes da Apple e do Google e ficam no app.
+    public enum ProviderButton {
+        public static let height: CGFloat = 54
+        public static let radius = "surface"
+        public static let fontSize: CGFloat = 17
+        public static let verticalPadding: CGFloat = 12
+        public enum Apple {
+            public static let logoWidth: CGFloat = 18
+            public static let logoHeight: CGFloat = 20
+            public static let gap: CGFloat = 8
+        }
+        public enum Google {
+            public static let logoSide: CGFloat = 24
+            public static let gap: CGFloat = 12
+            public static let horizontalPadding: CGFloat = 16
+            public static let borderWidth: CGFloat = 1
+        }
     }
 }
 
