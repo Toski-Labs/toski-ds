@@ -164,6 +164,9 @@ export const mobile = {
   >,
   spacing: raw.mobile.spacing as Record<string, number>,
   size: raw.mobile.size as Record<string, number>,
+  opacityNote: raw.mobile.opacity.$description,
+  /** Opacidades do app (0 a 1) que não são de interação. */
+  opacity: withoutNotes<Record<string, number>>(raw.mobile.opacity),
   shadowNote: raw.mobile.shadow.$description,
   shadow: withoutNotes<Record<string, ShadowStyle>>(raw.mobile.shadow),
   shadowModeNote: raw.mobile.shadowMode.$description,

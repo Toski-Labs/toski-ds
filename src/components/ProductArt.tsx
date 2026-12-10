@@ -48,8 +48,11 @@ export function ProductIcon({ product, variant = 'light', size = 64, label, clas
 
 export interface ProductMascotProps {
   product: ProductId;
-  /** pair = dupla · pair-base = dupla, base · pair-error = dupla, erro · ball-indigo = bolinha. */
-  art?: 'pair' | 'pair-base' | 'pair-error' | 'ball-indigo';
+  /**
+   * pair = dupla · pair-base = dupla, base · pair-dog / pair-cat = só o cão / só o gato da base (camadas que respiram,
+   * no mesmo viewBox) · pair-error = dupla, erro · ball-indigo = bolinha.
+   */
+  art?: 'pair' | 'pair-base' | 'pair-dog' | 'pair-cat' | 'pair-error' | 'ball-indigo';
   /** Sem `mode`, segue o tema da página (claro/escuro). */
   mode?: 'light' | 'dark';
   /** Largura (px ou CSS). Padrão 100%. */

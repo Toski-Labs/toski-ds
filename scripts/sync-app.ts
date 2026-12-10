@@ -3,6 +3,8 @@
  *   - build/json/app-tokens.<tema>.json → docs/design/assets/tokens/tokens.json (lido pelos testes do app)
  *   - icons/svg/*.svg (os que têm nome no app) → docs/design/assets/svg/icons/<nome>.svg
  *   - products/<tema>/ (ícone, camadas e mascotes) → docs/design/assets/products/<nome-no-app>.<ext>
+ *   - assets/ da Toski Labs que o app usa (BRAND_ASSETS: o selo icone-caramelo.svg) → docs/design/assets/svg/<arquivo>,
+ *     sem o bloco <metadata> (manifesto C2PA), como o app guarda
  *
  *   npm run sync:app                           → tema pawta, app em ../../mobile/PetHealthTracker
  *   npm run sync:app -- /caminho/do/app        → outro caminho
@@ -40,8 +42,20 @@ const valueOf = new Set([flag('--theme'), out]);
 const positional = args.find((a) => !a.startsWith('--') && !valueOf.has(a));
 const appRoot = resolve(root, out ?? positional ?? (themeId === 'pawta' ? '../../mobile/PetHealthTracker' : `../../mobile/${themes[themeId].name}`));
 
+/** Assets da marca Toski Labs (pasta assets/) que o app usa, valem para qualquer tema. */
+const BRAND_ASSETS = ['icone-caramelo.svg'];
+
+/** Tira o bloco <metadata> (manifesto C2PA) e o namespace dele: o app guarda o SVG sem eles. */
+const withoutMetadata = (svg: Buffer) =>
+  Buffer.from(
+    svg
+      .toString('utf8')
+      .replace(/<metadata>[\s\S]*?<\/metadata>/g, '')
+      .replace(/ xmlns:c2pa="[^"]*"/g, ''),
+  );
+
 const theme = themes[themeId];
-const pairs: [string, string][] = [
+const pairs: [string, string, ((b: Buffer) => Buffer)?][] = [
   [join(root, `build/json/app-tokens.${themeId}.json`), join(appRoot, 'docs/design/assets/tokens/tokens.json')],
   ...iconEntries
     .filter((i) => i.mobile)
@@ -52,6 +66,11 @@ const pairs: [string, string][] = [
   ...theme.assets.map((a): [string, string] => [
     join(root, 'products', themeId, a.file),
     join(appRoot, 'docs/design/assets/products', `${a.mobile}${extname(a.file)}`),
+  ]),
+  ...BRAND_ASSETS.map((file): [string, string, (b: Buffer) => Buffer] => [
+    join(root, 'assets', file),
+    join(appRoot, 'docs/design/assets/svg', file),
+    withoutMetadata,
   ]),
 ];
 
@@ -64,12 +83,12 @@ if (!existsSync(iconDir) && !(out && check)) {
 
 let different = 0;
 let iconsChanged = false;
-for (const [from, to] of pairs) {
-  const source = readFileSync(from);
+for (const [from, to, transform] of pairs) {
+  const source = transform ? transform(readFileSync(from)) : readFileSync(from);
   const current = existsSync(to) ? readFileSync(to) : null;
   if (current && current.equals(source)) continue;
   different++;
-  if (to.endsWith('.svg')) iconsChanged = true;
+  if (to.startsWith(iconDir)) iconsChanged = true;
   if (check) console.error(`✗ diferente: ${to}`);
   else {
     mkdirSync(dirname(to), { recursive: true });

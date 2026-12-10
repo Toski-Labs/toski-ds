@@ -14,7 +14,9 @@ Com **reduzir movimento**, só a bolinha para; pontinhos e spinner continuam no 
 **Momentos do app** (vacina feita, tudo em dia, Plus ativado…): as curvas `settle` (a "mola" sem rebote) e `bounce`
 (a "mola com rebote", que passa do valor e volta) ficam em `curve`. Em `moment` ficam o fade de 0,2 s que substitui a
 animação com reduzir movimento e o pulso do coração da dupla (1 → 1,14 → 1 a cada 1,6 s). No Swift:
-`ToskiMotionTokens.Moment.Pulse.scale`. O app recebe todo o bloco `motion`, sem as descrições, no `app-tokens.json`.
+`ToskiMotionTokens.Moment.Pulse.scale`. O confete dos momentos bons voa com a curva `flight` (`[0.2, 0.7, 0.3, 1]`, não é
+a `settle`) e o leque dele está em `moment.confetti`: 12 peças, bolinha de 10, retângulo de 8 × 14 com raio 2, um giro de
+47° a mais por peça e os destinos do quadro `AnVacinaFeita`. O app recebe todo o bloco `motion`, sem as descrições, no `app-tokens.json`.
 
 <BallDemo />
 

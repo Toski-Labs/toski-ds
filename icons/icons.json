@@ -277,5 +277,53 @@
   "triangulo": {
     "web": "triangle",
     "mobile": "triangulo"
+  },
+  "anotacao": {
+    "web": "note",
+    "mobile": "anotacao"
+  },
+  "calendario-semana": {
+    "web": "calendar-week",
+    "mobile": "calendario-semana"
+  },
+  "cartao": {
+    "web": "credit-card",
+    "mobile": "cartao"
+  },
+  "chama": {
+    "web": "flame",
+    "mobile": "chama"
+  },
+  "compartilhar-boletim": {
+    "web": "share-report",
+    "mobile": "compartilhar-boletim"
+  },
+  "girar": {
+    "web": "rotate",
+    "mobile": "girar"
+  },
+  "lixeira": {
+    "web": "trash",
+    "mobile": "lixeira"
+  },
+  "lista": {
+    "web": "list-alt",
+    "mobile": "lista"
+  },
+  "loja": {
+    "web": "store",
+    "mobile": "loja"
+  },
+  "sem-rede": {
+    "web": "wifi-off",
+    "mobile": "sem-rede"
+  },
+  "seringa": {
+    "web": "syringe",
+    "mobile": "seringa"
+  },
+  "sino": {
+    "web": "notification",
+    "mobile": "sino"
   }
 }

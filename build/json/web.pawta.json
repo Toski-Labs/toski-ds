@@ -110,6 +110,12 @@
         1.5,
         0.5,
         1
+      ],
+      "flight": [
+        0.2,
+        0.7,
+        0.3,
+        1
       ]
     },
     "ball": {
@@ -179,6 +185,66 @@
         "rise": 4,
         "offset": 1.2,
         "cycles": 3
+      },
+      "confetti": {
+        "pieces": 12,
+        "roundSide": 10,
+        "rectangle": {
+          "width": 8,
+          "height": 14,
+          "radius": 2
+        },
+        "rotationStep": 47,
+        "destinations": [
+          [
+            0,
+            -76
+          ],
+          [
+            85,
+            -58
+          ],
+          [
+            147,
+            -8
+          ],
+          [
+            170,
+            60
+          ],
+          [
+            147,
+            128
+          ],
+          [
+            85,
+            178
+          ],
+          [
+            0,
+            196
+          ],
+          [
+            -85,
+            178
+          ],
+          [
+            -147,
+            128
+          ],
+          [
+            -170,
+            60
+          ],
+          [
+            -147,
+            -8
+          ],
+          [
+            -85,
+            -58
+          ]
+        ]
       }
     }
   },
@@ -253,7 +319,19 @@
     "undo",
     "end",
     "pause",
-    "triangle"
+    "triangle",
+    "note",
+    "calendar-week",
+    "credit-card",
+    "flame",
+    "share-report",
+    "rotate",
+    "trash",
+    "list-alt",
+    "store",
+    "wifi-off",
+    "syringe",
+    "notification"
   ],
   "product": {
     "id": "pawta",
@@ -334,6 +412,26 @@
       {
         "name": "pair-base-dark",
         "file": "products/pawta/mascots/pair-base-dark.svg",
+        "kind": "mascot"
+      },
+      {
+        "name": "pair-dog-light",
+        "file": "products/pawta/mascots/pair-dog-light.svg",
+        "kind": "mascot"
+      },
+      {
+        "name": "pair-dog-dark",
+        "file": "products/pawta/mascots/pair-dog-dark.svg",
+        "kind": "mascot"
+      },
+      {
+        "name": "pair-cat-light",
+        "file": "products/pawta/mascots/pair-cat-light.svg",
+        "kind": "mascot"
+      },
+      {
+        "name": "pair-cat-dark",
+        "file": "products/pawta/mascots/pair-cat-dark.svg",
         "kind": "mascot"
       },
       {

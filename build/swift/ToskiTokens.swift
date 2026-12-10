@@ -137,6 +137,7 @@ public enum ToskiMotionTokens {
         public static let easeOut: [Double] = [0, 0, 0.58, 1]
         public static let settle: [Double] = [0.2, 0.8, 0.3, 1]
         public static let bounce: [Double] = [0.3, 1.5, 0.5, 1]
+        public static let flight: [Double] = [0.2, 0.7, 0.3, 1]
     }
     /// Bolinha da Paçoca: sobe de 0 a 45%, fica no alto até 60% e desce até 100% (ease-in-out em cada trecho). Para com "reduzir movimento".
     public enum Ball {
@@ -187,6 +188,7 @@ public enum ToskiMotionTokens {
         public static let disabledOpacity: Double = 0.5
     }
     /// Momentos do app (vacina feita, tudo em dia, Plus ativado…). Curvas: settle é a "mola" sem rebote (sai rápido e assenta devagar) e bounce é a "mola com rebote" (passa do valor e volta), em motion.curve. Com "reduzir movimento", o estado final aparece com um fade ease-in-out de reducedFade. O coração da dupla pulsa 1 → pulse.scale → 1 a cada pulse.duration (ease-in-out em cada metade) e para com "reduzir movimento". O cão e o gato da dupla respiram: sobem breathe.rise pt e voltam a cada breathe.duration (ease-in-out em cada metade), o gato breathe.offset depois do cão; são breathe.cycles ciclos por aparição da tela, depois cada camada termina o ciclo e para. Com "reduzir movimento", ficam parados.
+    /// Confete dos momentos bons (quadro AnVacinaFeita): pieces peças em leque, no sentido horário a partir de cima, que saem do centro do elemento principal e vão até destinations (pt, a partir do centro). A peça i gira i × rotationStep graus no caminho e alterna bolinha (as pares) e retângulo (as ímpares); posição, giro e opacidade (1 → 0) seguem a curva motion.curve.flight. As cores, na ordem: accent, caramelo, checkLine, confettiRose, confettiLilac e confettiSand. Com "reduzir movimento", sem confete.
     public enum Moment {
         public static let reducedFade: Double = 0.2
         public enum Pulse {
@@ -198,6 +200,17 @@ public enum ToskiMotionTokens {
             public static let rise: Double = 4
             public static let offset: Double = 1.2
             public static let cycles: Double = 3
+        }
+        public enum Confetti {
+            public static let pieces: Double = 12
+            public static let roundSide: Double = 10
+            public enum Rectangle {
+                public static let width: Double = 8
+                public static let height: Double = 14
+                public static let radius: Double = 2
+            }
+            public static let rotationStep: Double = 47
+            public static let destinations: [[Double]] = [[0, -76], [85, -58], [147, -8], [170, 60], [147, 128], [85, 178], [0, 196], [-85, 178], [-147, 128], [-170, 60], [-147, -8], [-85, -58]]
         }
     }
 }

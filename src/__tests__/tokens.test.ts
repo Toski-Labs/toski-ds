@@ -220,7 +220,7 @@ describe('paletas (Nova XP)', () => {
       expect(app.color.background).toMatchObject({ light: '#F7F1E8', dark: '#231B17' });
       expect(Object.keys(app.color)).toEqual(expect.arrayContaining(['neutralFill', 'glass', 'glassBorder', 'tabGlass', 'checkLine', 'badgeBg', 'petA', 'petB', 'mLine', 'mInk']));
       // chaves novas depois das antigas: a ordem do que o app já lê não muda
-      expect(Object.keys(app.color).slice(-13)).toEqual(['neutralFill', 'glass', 'glassBorder', 'tabGlass', 'checkLine', 'badgeBg', 'petA', 'petB', 'mLine', 'mInk', 'confettiRose', 'confettiLilac', 'confettiSand']);
+      expect(Object.keys(app.color).slice(-16)).toEqual(['neutralFill', 'glass', 'glassBorder', 'tabGlass', 'checkLine', 'badgeBg', 'petA', 'petB', 'mLine', 'mInk', 'confettiRose', 'confettiLilac', 'confettiSand', 'labs', 'devBg', 'devFg']);
       expect(Object.keys(app.shadow).slice(-2)).toEqual(['glass', 'glassNeve']);
       expect(app.shadow.glass.dark.ring).toEqual({ width: 0.5, color: '#F7F1E8', opacity: 0.06 });
       expect(app.shadow.glassNeve.light).toEqual({ y: 1, blur: 3, color: '#000000', opacity: 0.08, ring: { width: 0.5, color: '#000000', opacity: 0.06 } });
@@ -238,15 +238,45 @@ describe('paletas (Nova XP)', () => {
       expect(app.pdf.rule).toBe('O arquivo do PDF usa sempre os valores claros; só a prévia na tela escura usa os escuros.');
       expect(app.motion.curve.settle).toEqual([0.2, 0.8, 0.3, 1]);
       expect(app.motion.curve.bounce).toEqual([0.3, 1.5, 0.5, 1]);
-      expect(app.motion.moment).toEqual({
+      expect(app.motion.moment).toMatchObject({
         reducedFade: 0.2,
         pulse: { duration: 1.6, scale: 1.14 },
         breathe: { duration: 2.4, rise: 4, offset: 1.2, cycles: 3 },
       });
+      expect(Object.keys(app.motion.moment)).toEqual(['reducedFade', 'pulse', 'breathe', 'confetti']);
       // sem descrições: o app só compara valores
       expect(JSON.stringify(app.motion)).not.toMatch(/description/);
-      // motion entra depois de tudo o que o app já lia
-      expect(Object.keys(app).filter((k) => k !== 'product').at(-1)).toBe('motion');
+      // motion entra depois de tudo o que o app já lia; a 0.11.0 só acrescenta opacity depois dele
+      expect(Object.keys(app).filter((k) => k !== 'product').slice(-2)).toEqual(['motion', 'opacity']);
+    }
+  });
+
+  it('a 0.11.0 leva ao app as cores labs e dev, o raio do selo, as opacidades e o confete', () => {
+    for (const theme of themeIds) {
+      const app = read(`app-tokens.${theme}.json`);
+      expect(app.color.labs).toMatchObject({ light: '#A9541F', dark: '#DB9A5B' });
+      expect(app.color.devBg).toMatchObject({ light: '#F0E1EC', dark: '#3A2436' });
+      expect(app.color.devFg).toMatchObject({ light: '#7A3F6E', dark: '#E8C2DD' });
+      expect(app.radius.seal).toEqual({ radius: 40, side: 180 });
+      expect(app.opacity).toMatchObject({ skipped: 0.62, lossVeil: 0.12 });
+      expect(app.motion.curve.flight).toEqual([0.2, 0.7, 0.3, 1]);
+      const confetti = app.motion.moment.confetti;
+      expect(confetti).toMatchObject({ pieces: 12, roundSide: 10, rectangle: { width: 8, height: 14, radius: 2 }, rotationStep: 47 });
+      expect(confetti.destinations).toHaveLength(confetti.pieces);
+      expect(confetti.destinations[0]).toEqual([0, -76]);
+      expect(confetti.destinations[6]).toEqual([0, 196]);
+    }
+    const swift = readFileSync('build/swift/ToskiColors.swift', 'utf8');
+    expect(swift).toContain('public static let skipped: Double = 0.62');
+    expect(swift).toContain('public static func seal(side: CGFloat) -> CGFloat { side * sealRadius / sealSide }');
+    const extras = readFileSync('build/swift/ToskiTokens.swift', 'utf8');
+    expect(extras).toContain('public static let flight: [Double] = [0.2, 0.7, 0.3, 1]');
+    expect(extras).toContain('public static let destinations: [[Double]] = [[0, -76], [85, -58],');
+    // as camadas da dupla (cão e gato, no viewBox da dupla) vão ao app como a dupla-base
+    const names = themes.pawta.assets.map((x) => x.mobile);
+    expect(names).toEqual(expect.arrayContaining(['dupla-cao-claro', 'dupla-cao-escuro', 'dupla-gato-claro', 'dupla-gato-escuro']));
+    for (const file of ['pair-dog-light', 'pair-cat-dark']) {
+      expect(readFileSync(join(__dirname, '../../products/pawta/mascots', `${file}.svg`), 'utf8')).toContain('viewBox="0 -30 430 230"');
     }
   });
 
@@ -272,7 +302,7 @@ describe('paletas (Nova XP)', () => {
   it('o app só recebe os raios, espaços e cores que o Pawta usa', () => {
     for (const file of ['app-tokens.pawta.json', 'app-tokens.koti.json', 'app-tokens.json']) {
       const app = read(file);
-      expect(Object.keys(app.radius).filter((k) => !k.startsWith('$'))).toEqual(['pdfPage', 'inset', 'appIcon', 'surface']);
+      expect(Object.keys(app.radius).filter((k) => !k.startsWith('$'))).toEqual(['pdfPage', 'inset', 'appIcon', 'surface', 'seal']);
       expect(app.radius).toMatchObject({ pdfPage: 4, inset: 14, surface: 22, appIcon: { radius: 22, side: 96 } });
       const gone = [
         'success', 'successBackground', 'tabBar', 'segmentSelected', 'switchOff', 'toastBackground', 'toastText', 'barInactive',

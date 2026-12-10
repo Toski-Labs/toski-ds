@@ -37,6 +37,20 @@ describe('ícones', () => {
     expect(iconData.megaphone.shapes[0].d).toBe('M4 10v4a1 1 0 0 0 1 1h2l8 4V5L7 9H5a1 1 0 0 0-1 1z M18.5 9.5a3.5 3.5 0 0 1 0 5 M8 15l1 5');
   });
 
+  it('ícones da 0.11.0: os do canvas da Nova XP que o app já tinha, com o nome do app', () => {
+    for (const name of ['anotacao', 'calendario-semana', 'cartao', 'chama', 'compartilhar-boletim', 'girar', 'lista', 'lixeira', 'loja', 'sem-rede', 'seringa', 'sino']) {
+      expect(iconEntries.find((i) => i.mobile === name)?.id).toBe(name);
+    }
+    expect(iconData.trash.shapes[0].d).toBe('M4 7h16 M10 11v6 M14 11v6 M6 7l1 13h10l1-13 M9 7V4h6v3');
+    expect(iconData.trash.stroke).toBe(2);
+  });
+
+  it('banho, ração e peso têm o desenho das Escolhas do onboarding (banheira, sacola e balança)', () => {
+    expect(iconData.bath.shapes[0].d).toBe('M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z M6 12V5a2 2 0 0 1 4 0 M7 20l-1 2 M17 20l1 2');
+    expect(iconData.food.shapes[0].d).toBe('M4 10h16l-1.5 9a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7z M8 10V7a4 4 0 0 1 8 0v3');
+    expect(iconData.weight.shapes[0].d).toBe('M5 20h14 M12 4v16 M6 8l-3 6a3 3 0 0 0 6 0z M18 8l-3 6a3 3 0 0 0 6 0z M6 8h12');
+  });
+
   it('ícone de traço usa currentColor', () => {
     const { container } = render(<Icon name="vaccine" stroke={2} />);
     const svg = container.querySelector('svg')!;
