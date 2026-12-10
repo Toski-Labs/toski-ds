@@ -5,6 +5,8 @@ Escreva as mudanças em "Próxima versão" enquanto trabalha; `npm run release` 
 
 ## Próxima versão
 
+## 0.10.0 — 2026-12-10
+
 Sugestão de número ao lançar: **0.10.0** (novidades que o app recebe; nada que existe muda de valor).
 
 ### Adicionado
