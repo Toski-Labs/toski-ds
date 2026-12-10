@@ -5,6 +5,8 @@ Escreva as mudanças em "Próxima versão" enquanto trabalha; `npm run release` 
 
 ## Próxima versão
 
+## 0.11.0 — 2026-12-10
+
 Sugestão de número ao lançar: **0.11.0** (não lançada; quase tudo é aditivo, mas banho, ração e peso mudam de desenho:
 ver "Mudado"). Leva da dívida `TODO(ds)` do Pawta levantada em 10 dez 2026, com as decisões da Stefany do mesmo dia.
 
