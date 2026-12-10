@@ -70,7 +70,7 @@ export const iconData = {
     "linejoin": "round",
     "shapes": [
       {
-        "d": "M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"
+        "d": "M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z M6 12V5a2 2 0 0 1 4 0 M7 20l-1 2 M17 20l1 2"
       }
     ]
   },
@@ -550,7 +550,7 @@ export const iconData = {
     "linejoin": "round",
     "shapes": [
       {
-        "d": "M5 20h14l-1.6-11H6.6z M9 9a3 3 0 0 1 6 0 M12 13.5l1.6-2.2"
+        "d": "M5 20h14 M12 4v16 M6 8l-3 6a3 3 0 0 0 6 0z M18 8l-3 6a3 3 0 0 0 6 0z M6 8h12"
       }
     ]
   },
@@ -610,7 +610,7 @@ export const iconData = {
     "linejoin": "round",
     "shapes": [
       {
-        "d": "M3 11h18a9 9 0 0 1-18 0z M8 7c.8-1 2.2-1 3 0 M13 5c.8-1 2.2-1 3 0"
+        "d": "M4 10h16l-1.5 9a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7z M8 10V7a4 4 0 0 1 8 0v3"
       }
     ]
   },
@@ -863,6 +863,150 @@ export const iconData = {
     "shapes": [
       {
         "d": "M12 4l9 16H3z M12 10v4 M12 17v.5"
+      }
+    ]
+  },
+  "note": {
+    "mobile": "anotacao",
+    "size": 16,
+    "stroke": 2,
+    "filled": false,
+    "linejoin": "round",
+    "shapes": [
+      {
+        "d": "M4 5h16v11H8l-4 4z"
+      }
+    ]
+  },
+  "calendar-week": {
+    "mobile": "calendario-semana",
+    "size": 18,
+    "stroke": 2.2,
+    "filled": false,
+    "linejoin": "round",
+    "shapes": [
+      {
+        "d": "M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4 M9 15h6"
+      }
+    ]
+  },
+  "credit-card": {
+    "mobile": "cartao",
+    "size": 14,
+    "stroke": 2.6,
+    "filled": false,
+    "linejoin": "round",
+    "shapes": [
+      {
+        "d": "M3 6h18v12H3z M3 10h18 M7 15h4"
+      }
+    ]
+  },
+  "flame": {
+    "mobile": "chama",
+    "size": 18,
+    "stroke": 2,
+    "filled": false,
+    "linejoin": "round",
+    "shapes": [
+      {
+        "d": "M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11z"
+      }
+    ]
+  },
+  "share-report": {
+    "mobile": "compartilhar-boletim",
+    "size": 18,
+    "stroke": 2.2,
+    "filled": false,
+    "linejoin": "round",
+    "shapes": [
+      {
+        "d": "M12 3v12 M7 8l5-5 5 5 M5 13v7h14v-7"
+      }
+    ]
+  },
+  "rotate": {
+    "mobile": "girar",
+    "size": 18,
+    "stroke": 2.2,
+    "filled": false,
+    "linejoin": "round",
+    "shapes": [
+      {
+        "d": "M20 12a8 8 0 1 1-2.3-5.7 M20 4v4h-4"
+      }
+    ]
+  },
+  "trash": {
+    "mobile": "lixeira",
+    "size": 16,
+    "stroke": 2,
+    "filled": false,
+    "linejoin": "round",
+    "shapes": [
+      {
+        "d": "M4 7h16 M10 11v6 M14 11v6 M6 7l1 13h10l1-13 M9 7V4h6v3"
+      }
+    ]
+  },
+  "list-alt": {
+    "mobile": "lista",
+    "size": 20,
+    "stroke": 2,
+    "filled": false,
+    "linejoin": "round",
+    "shapes": [
+      {
+        "d": "M9 6h11 M9 12h11 M9 18h11 M4 6h.01 M4 12h.01 M4 18h.01"
+      }
+    ]
+  },
+  "store": {
+    "mobile": "loja",
+    "size": 18,
+    "stroke": 2.2,
+    "filled": false,
+    "linejoin": "round",
+    "shapes": [
+      {
+        "d": "M4 10l1.5-5h13L20 10 M4 10v10h16V10 M4 10c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3 M10 20v-5h4v5"
+      }
+    ]
+  },
+  "wifi-off": {
+    "mobile": "sem-rede",
+    "size": 22,
+    "stroke": 1.9,
+    "filled": false,
+    "linejoin": "round",
+    "shapes": [
+      {
+        "d": "M2 8.8a15 15 0 0 1 4.2-2.6 M9.5 5.2A15 15 0 0 1 22 8.8 M5 12.5a10 10 0 0 1 3-1.9 M14.5 10.9A10 10 0 0 1 19 12.5 M8.5 16a5 5 0 0 1 7 0 M12 20h.01 M3 3l18 18"
+      }
+    ]
+  },
+  "syringe": {
+    "mobile": "seringa",
+    "size": 16,
+    "stroke": 2,
+    "filled": false,
+    "linejoin": "round",
+    "shapes": [
+      {
+        "d": "M18 2l4 4 M17 7l-8 8-3 1 1-3 8-8z M14 4l6 6 M5 19l-3 3"
+      }
+    ]
+  },
+  "notification": {
+    "mobile": "sino",
+    "size": 20,
+    "stroke": 1.8,
+    "filled": false,
+    "linejoin": "round",
+    "shapes": [
+      {
+        "d": "M18 16V11a6 6 0 1 0-12 0v5l-1.5 2h15z M10 20.5a2 2 0 0 0 4 0"
       }
     ]
   }

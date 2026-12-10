@@ -152,6 +152,21 @@
       "light": "#E2C79A",
       "dark": "#E2C79A",
       "use": "Peça areia do confete dos momentos (igual nos dois temas)"
+    },
+    "labs": {
+      "light": "#A9541F",
+      "dark": "#DB9A5B",
+      "use": "Marca Toski Labs: rodapé de Ajustes e do Sobre e a marca da Black Friday (mesmos valores de brand.ferrugem no claro e brand.caramelo no escuro)"
+    },
+    "devBg": {
+      "light": "#F0E1EC",
+      "dark": "#3A2436",
+      "use": "Fundo do selo DEV (Modo dev, só em Debug e Staging)"
+    },
+    "devFg": {
+      "light": "#7A3F6E",
+      "dark": "#E8C2DD",
+      "use": "Texto do selo DEV, sobre devBg"
     }
   },
   "colorNeve": {
@@ -374,7 +389,11 @@
       "radius": 22,
       "side": 96
     },
-    "surface": 22
+    "surface": 22,
+    "seal": {
+      "radius": 40,
+      "side": 180
+    }
   },
   "shadow": {
     "$description": "Valores do box-shadow do canvas (x = 0). Em SwiftUI o radius é blur / 2. Iguais no claro e no escuro.",
@@ -511,6 +530,12 @@
         1.5,
         0.5,
         1
+      ],
+      "flight": [
+        0.2,
+        0.7,
+        0.3,
+        1
       ]
     },
     "ball": {
@@ -580,8 +605,73 @@
         "rise": 4,
         "offset": 1.2,
         "cycles": 3
+      },
+      "confetti": {
+        "pieces": 12,
+        "roundSide": 10,
+        "rectangle": {
+          "width": 8,
+          "height": 14,
+          "radius": 2
+        },
+        "rotationStep": 47,
+        "destinations": [
+          [
+            0,
+            -76
+          ],
+          [
+            85,
+            -58
+          ],
+          [
+            147,
+            -8
+          ],
+          [
+            170,
+            60
+          ],
+          [
+            147,
+            128
+          ],
+          [
+            85,
+            178
+          ],
+          [
+            0,
+            196
+          ],
+          [
+            -85,
+            178
+          ],
+          [
+            -147,
+            128
+          ],
+          [
+            -170,
+            60
+          ],
+          [
+            -147,
+            -8
+          ],
+          [
+            -85,
+            -58
+          ]
+        ]
       }
     }
+  },
+  "opacity": {
+    "$description": "Opacidades do app (0 a 1) que não são de interação (pressionado e desabilitado estão em motion.interaction).",
+    "skipped": 0.62,
+    "lossVeil": 0.12
   },
   "product": {
     "id": "koti",

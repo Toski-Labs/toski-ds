@@ -89,6 +89,12 @@ public enum ToskiColors {
     public static let confettiLilac  = dynamic(light: 0x8C93B8, dark: 0x8C93B8)
     /// Peça areia do confete dos momentos (igual nos dois temas)
     public static let confettiSand   = dynamic(light: 0xE2C79A, dark: 0xE2C79A)
+    /// Marca Toski Labs: rodapé de Ajustes e do Sobre e a marca da Black Friday (mesmos valores de brand.ferrugem no claro e brand.caramelo no escuro)
+    public static let labs           = dynamic(light: 0xA9541F, dark: 0xDB9A5B)
+    /// Fundo do selo DEV (Modo dev, só em Debug e Staging)
+    public static let devBg          = dynamic(light: 0xF0E1EC, dark: 0x3A2436)
+    /// Texto do selo DEV, sobre devBg
+    public static let devFg          = dynamic(light: 0x7A3F6E, dark: 0xE8C2DD)
 
     // MARK: Pets
 
@@ -160,6 +166,11 @@ public enum ToskiRadius {
     public static func appIcon(side: CGFloat) -> CGFloat { side * appIconRadius / appIconSide }
     /// Raio único da Nova XP: botões, selos, campos, toasts e folhas
     public static let surface: CGFloat = 22
+    /// Selo da Toski Labs (Sobre e Ajustes): raio 40 num lado de referência 180 (escala com o lado)
+    public static let sealRadius: CGFloat = 40
+    public static let sealSide: CGFloat = 180
+    /// Raio do ícone para um lado qualquer (proporcional ao de referência).
+    public static func seal(side: CGFloat) -> CGFloat { side * sealRadius / sealSide }
 }
 
 /// Valores do box-shadow do canvas (x = 0). Em SwiftUI o radius é blur / 2. Iguais no claro e no escuro.
@@ -225,6 +236,12 @@ public enum ToskiSize {
     public static let iconCircleM: CGFloat = 36
     public static let iconCircleL: CGFloat = 44
     public static let toast: CGFloat = 56
+}
+
+/// Opacidades do app (0 a 1) que não são de interação (pressionado e desabilitado estão em motion.interaction).
+public enum ToskiOpacity {
+    public static let skipped: Double = 0.62
+    public static let lossVeil: Double = 0.12
 }
 
 public enum ToskiFont {

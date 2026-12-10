@@ -112,6 +112,12 @@ export const tokens = {
         1.5,
         0.5,
         1
+      ],
+      "flight": [
+        0.2,
+        0.7,
+        0.3,
+        1
       ]
     },
     "ball": {
@@ -181,6 +187,66 @@ export const tokens = {
         "rise": 4,
         "offset": 1.2,
         "cycles": 3
+      },
+      "confetti": {
+        "pieces": 12,
+        "roundSide": 10,
+        "rectangle": {
+          "width": 8,
+          "height": 14,
+          "radius": 2
+        },
+        "rotationStep": 47,
+        "destinations": [
+          [
+            0,
+            -76
+          ],
+          [
+            85,
+            -58
+          ],
+          [
+            147,
+            -8
+          ],
+          [
+            170,
+            60
+          ],
+          [
+            147,
+            128
+          ],
+          [
+            85,
+            178
+          ],
+          [
+            0,
+            196
+          ],
+          [
+            -85,
+            178
+          ],
+          [
+            -147,
+            128
+          ],
+          [
+            -170,
+            60
+          ],
+          [
+            -147,
+            -8
+          ],
+          [
+            -85,
+            -58
+          ]
+        ]
       }
     }
   },
@@ -255,7 +321,19 @@ export const tokens = {
     "undo",
     "end",
     "pause",
-    "triangle"
+    "triangle",
+    "note",
+    "calendar-week",
+    "credit-card",
+    "flame",
+    "share-report",
+    "rotate",
+    "trash",
+    "list-alt",
+    "store",
+    "wifi-off",
+    "syringe",
+    "notification"
   ]
 } as const;
 

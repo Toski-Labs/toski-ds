@@ -232,6 +232,7 @@ function mobileData() {
     shadowMode: mobile.shadowMode,
     spacing: mobile.spacing,
     size: mobile.size,
+    opacity: mobile.opacity,
     component: stripDescriptions(component),
     motion: stripDescriptions(motion),
     icons: Object.fromEntries(iconEntries.filter((i) => i.mobile).map((i) => [i.mobile, i.web])),
@@ -309,6 +310,8 @@ function buildAppJson(themeId?: string): string {
     ...Object.fromEntries(Object.entries(mobile.rules).map(([k, rule]) => [k, { rule }])),
     // Movimento sem as descrições (o app compara os valores; o texto fica em mobile.json e no Swift do DS).
     motion: stripDescriptions(motion),
+    // Chave nova da 0.11.0: entra depois de motion (e antes de product, nos temas); o que já existia não muda.
+    opacity: { $description: mobile.opacityNote, ...mobile.opacity },
     ...(themeId ? { product: productData(themeId, 'mobile') } : {}),
   };
   if (themeId) data.$description = `${data.$description} Tema: ${themes[themeId].name} (base + tema ${themeId}).`;
@@ -523,6 +526,13 @@ public enum ToskiSize {
 ${numLines(mobile.size)}
 }
 
+/// ${mobile.opacityNote}
+public enum ToskiOpacity {
+${Object.entries(mobile.opacity)
+  .map(([k, v]) => `    public static let ${k}: Double = ${v}`)
+  .join('\n')}
+}
+
 public enum ToskiFont {
     /// Nome da família registrada no app (adicione os .ttf do Outfit em "Fonts provided by application").
     public static let family = "${font.family}"
@@ -581,7 +591,10 @@ function swiftTree(obj: Record<string, unknown>, type: 'CGFloat' | 'Double', ind
     }
     if (typeof v === 'number') lines.push(`${indent}public static let ${k}: ${type} = ${v}`);
     else if (typeof v === 'string') lines.push(`${indent}public static let ${k} = ${JSON.stringify(v)}`);
-    else if (Array.isArray(v)) lines.push(`${indent}public static let ${k}: [${type}] = [${v.join(', ')}]`);
+    else if (Array.isArray(v) && v.some(Array.isArray)) {
+      const rows = (v as unknown[][]).map((row) => `[${row.join(', ')}]`).join(', ');
+      lines.push(`${indent}public static let ${k}: [[${type}]] = [${rows}]`);
+    } else if (Array.isArray(v)) lines.push(`${indent}public static let ${k}: [${type}] = [${v.join(', ')}]`);
     else if (v && typeof v === 'object') {
       const inner = swiftTree(v as Record<string, unknown>, type, `${indent}    `);
       const docs = inner.split('\n').filter((l) => l.trim().startsWith('///') && l.startsWith(`${indent}    ///`));

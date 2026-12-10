@@ -105,7 +105,7 @@ function Panel({ mode, product }: { mode: Mode; product?: string }) {
           )}
           {product === 'pawta' && (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {(['pair', 'pair-base', 'pair-error', 'ball-indigo'] as const).map((a) => (
+              {(['pair', 'pair-base', 'pair-dog', 'pair-cat', 'pair-error', 'ball-indigo'] as const).map((a) => (
                 <figure key={a} className={a === 'ball-indigo' ? 'w-16' : ''}>
                   <ProductMascot product="pawta" art={a} mode={mode} label={`Pawta, ${a}`} />
                   <figcaption className="mt-1 text-[12px] text-muted">{a}</figcaption>

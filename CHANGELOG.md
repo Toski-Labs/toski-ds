@@ -5,6 +5,62 @@ Escreva as mudanças em "Próxima versão" enquanto trabalha; `npm run release` 
 
 ## Próxima versão
 
+Sugestão de número ao lançar: **0.11.0** (não lançada; quase tudo é aditivo, mas banho, ração e peso mudam de desenho:
+ver "Mudado"). Leva da dívida `TODO(ds)` do Pawta levantada em 10 dez 2026, com as decisões da Stefany do mesmo dia.
+
+### Adicionado
+
+- **Cores só do app** (`mobile.color`, no fim do `color` dos `app-tokens*.json`, em `mobile.json` e em `ToskiColors.swift`):
+  `labs` (`#A9541F` / `#DB9A5B`, os valores de `brand.ferrugem` e `brand.caramelo`: rodapé de Ajustes e do Sobre, canvas 3
+  parte 24, e a marca da Black Friday), `devBg` (`#F0E1EC` / `#3A2436`) e `devFg` (`#7A3F6E` / `#E8C2DD`), o selo DEV do
+  `DevMode.dc.html`. No app eram `ToskiLocalToken.labs`, `devBg` e `devFg` (`Color+Toski+Local.swift`). Pares novos no
+  contraste, na base, nos temas e nas duas paletas: `labs` sobre `background` (4,71:1 e 7,08:1 no Bege) e `devFg` sobre
+  `devBg` (6,04:1 e 8,88:1).
+- **Raio do selo da Toski Labs** `radius.seal` = `{radius: 40, side: 180}`, no formato do `appIcon` (Sobre e Ajustes,
+  `SettingsParts.swift` no app). No Swift: `ToskiRadius.sealRadius`, `sealSide` e `seal(side:)`.
+- **Opacidades** (bloco novo `mobile.opacity`; no Swift, `ToskiOpacity`; nos `app-tokens*.json`, a chave `opacity`, que
+  entra depois de `motion` e antes de `product`): `skipped` 0,62 (o item pulado "apagado": Calendário 15 e Home) e
+  `lossVeil` 0,12 (o véu `confettiLilac` dos momentos de perda, `AnContaExcluida`, parte 19). Pressionado e desabilitado
+  continuam em `motion.interaction`.
+- **Curva do voo do confete** `motion.curve.flight` = `[0.2, 0.7, 0.3, 1]` (quadro `AnVacinaFeita`; não é a `settle`
+  `[0.2, 0.8, 0.3, 1]`) e o leque do confete em `motion.moment.confetti`: 12 peças, bolinha de 10 × 10, retângulo de 8 × 14
+  com raio 2, giro de 47° a mais por peça, bolinha e retângulo alternados e os 12 destinos do quadro (pt, a partir do centro,
+  no sentido horário a partir de cima). Valores do app (`MomentConfetti.swift`). As cores já eram tokens. No Swift, listas
+  de listas saem como `[[Double]]` (`ToskiMotionTokens.Moment.Confetti.destinations`).
+- **Camadas da dupla como asset** (tema pawta): `mascots/pair-dog-light.svg`, `pair-dog-dark.svg`, `pair-cat-light.svg` e
+  `pair-cat-dark.svg` (no app, `dupla-cao-claro`/`-escuro` e `dupla-gato-claro`/`-escuro`), no viewBox da dupla
+  (`0 -30 430 230`), cópia sem mudança dos `DuplaCao` e `DuplaGato` do app (#346, quadro `NxParte52`). O `sync:app` passa a
+  levá-las como a `dupla-base`. Na web, `ProductMascot` aceita `art="pair-dog"` e `art="pair-cat"`.
+- **Selo da Toski Labs no `sync:app`**: o `assets/icone-caramelo.svg` vai para `docs/design/assets/svg/icone-caramelo.svg` no
+  app, sem o bloco `<metadata>` (manifesto C2PA), igual à cópia que o app já tem (e ao `ToskiSeal.imageset`). O arquivo do DS
+  não muda.
+- **12 ícones que o app já tinha** (canvas da Nova XP; os arquivos do app sem mudança, com o tamanho e o traço do quadro):
+  `anotacao` (web `note`), `calendario-semana` (`calendar-week`), `cartao` (`credit-card`), `chama` (`flame`),
+  `compartilhar-boletim` (`share-report`), `girar` (`rotate`), `lista` (`list-alt`), `lixeira` (`trash`), `loja` (`store`),
+  `sem-rede` (`wifi-off`), `seringa` (`syringe`) e `sino` (`notification`). A `lixeira` é a do Calendário, com as duas linhas
+  de dentro, traço 2 (decisão de 10 dez 2026). A `lista` não é o `list` do DS (linhas de x = 9 e não 8, traço 2 e 20 px, e
+  não 1,8 e 24): entra como ícone próprio, e o `list` fica como estava. O README passa a contar 83 ícones.
+
+### Mudado
+
+- **`banho`, `racao` e `peso` (web `bath`, `food` e `weight`) mudam de desenho**: a banheira, a sacola e a balança das
+  Escolhas do onboarding (`CareChoicesView.swift`, assets `IconeBanheira`, `IconeSacola` e `IconeBalanca` do app) no lugar
+  da gota, da tigela e do peso. Decisão da Stefany de 10 dez 2026. Só o caminho muda: o tamanho e o traço padrão de cada
+  arquivo ficam como estavam. No app, mudam as telas que mostram esses ícones: linhas da Home e do Calendário, o painel
+  Adicionar, os filtros de tipo do Calendário, a linha Peso do perfil do pet, a central de notificações, o fim do teste
+  restrito e a galeria de ícones; o app regrava esses snapshots no PR do `sync:app`.
+
+### Fica fora
+
+- **A tela de bloqueio de exemplo** (`lockTop`, `lockBottom`, `lockClock`, `lockCard`, `lockInk`, `lockMuted`, quadro
+  `NxEntPermissao`): as cores imitam o iOS e ficam no app. Decisão de 10 dez 2026.
+- **As formas dos momentos** (a nuvem que se enche e o check que se desenha, o contorno do celular, o coração cheio com
+  anéis e a dupla com o cartão no lugar do coração): ficam no app. Decisão de 10 dez 2026.
+- **O `lixo` sem as linhas de dentro**: o app trocou pela `lixeira` em todas as telas; não vai ao DS.
+- **A etiqueta "Pulado" como `component.tag.skipped`**: o pedido fala em 13/500, mas a pílula do app
+  (`CalendarItemRowView.swift`) tem 28 pt, 12 pt de cada lado, `neutralFill` e texto 14/600. Fica para quando o quadro
+  decidir a medida.
+
 ## 0.10.0 — 2026-12-10
 
 Sugestão de número ao lançar: **0.10.0** (novidades que o app recebe; nada que existe muda de valor).
