@@ -357,7 +357,8 @@ export const tokens = {
     "syringe",
     "notification",
     "family",
-    "play"
+    "play",
+    "cloud"
   ]
 } as const;
 

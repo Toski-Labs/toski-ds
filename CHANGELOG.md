@@ -32,11 +32,13 @@ componentes de arte, sem mudar a API nem o visual (ver "Mudado"). Pendências do
   `#D9A6CC` nos três (8,28:1), os do `koti-web` (D7). O `KotiScreen.astro` do site da Toski usa uma cor por tipo no
   escuro (Lista `#D9A6CC`/`#3A2436`, Tarefa `#9CC48F`/`#2C3A27`, Conta `#DB9A5B`/`#3A2D23`): fica anotado para quando o
   app do Koti tiver quadro.
-- **Ícones `familia` e `play`** (A6; web `family` e `play`): a família das causas de "A compra não foi concluída"
+- **Ícones `familia`, `nuvem` e `play`** (A6; web `family`, `cloud` e `play`): a família das causas de "A compra não foi concluída"
   (quadros da venda, como `NxParte19` e `NxParte39Venda`: 20 px, traço 2; não é o `pessoas`) e o play cheio do "Retomar tratamento" (`NxParte22`,
-  14 px). O `play` é cheio: o `icons.json` ganha `"fill": true` (também no `mais-opcoes`, que já era cheio), e o build
+  14 px, como o quadro; o app desenha 16). A `nuvem` é a do quadro do lembrete de salvar (`NxEntHomeSemConta`,
+  parte 17): a nuvem com a seta para baixo, 20 px, traço 2, e não o `IconeNuvem` do app (nuvem simples, 24, traço 2,2,
+  que não aparece em nenhum quadro); decisão da Stefany de 10 dez 2026 (D10: valem os ícones do canvas). O `play` é cheio: o `icons.json` ganha `"fill": true` (também no `mais-opcoes`, que já era cheio), e o build
   falha se o manifesto e o SVG discordarem. O `Icon` já desenha os cheios com `fill = currentColor`. O README passa a
-  contar 85 ícones (83 de traço e 2 cheios).
+  contar 86 ícones (84 de traço e 2 cheios).
 - **Tema de produto e claro/escuro num elemento** (B1; D1, D2, D5): `data-product="pawta|koti"` vale em qualquer
   elemento (um card), seguindo o claro/escuro da página, e `data-theme="light|dark"` num elemento força o modo só ali,
   redeclarando as cores e o `color-scheme`, com o tema de produto de fora. Funciona com um nível de aninhamento. O
@@ -77,10 +79,6 @@ componentes de arte, sem mudar a API nem o visual (ver "Mudado"). Pendências do
 
 ### Fica fora
 
-- **`nuvem`** (M2, D10): o quadro do lembrete de salvar (`NxEntHomeSemConta`, parte 17) desenha outra nuvem, com uma
-  seta para baixo (`M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z M12 11v5 M10 14l2 2 2-2`, 20, traço 2);
-  o `IconeNuvem` do app (`M7 18a4 4 0 0 1-.5-8A5.5…`, 24, traço 2,2) não aparece em nenhum quadro. Precisa da decisão
-  de qual desenho vale.
 - **`tag.skipped`**: pelo mesmo motivo da 0.11.0 (o pedido diz 13/500; a pílula do app tem 28, 14/600).
 - **`timeRow`** (sem medida própria: é a linha de formulário com o seletor de hora), **`row.about`** e
   **`row.settings`** (as linhas locais do Sobre e de Ajustes não existem mais no app), **`textArea`** com foco de fora e

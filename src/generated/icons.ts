@@ -1033,5 +1033,17 @@ export const iconData = {
         "d": "M8 5v14l11-7z"
       }
     ]
+  },
+  "cloud": {
+    "mobile": "nuvem",
+    "size": 20,
+    "stroke": 2,
+    "filled": false,
+    "linejoin": "round",
+    "shapes": [
+      {
+        "d": "M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z M12 11v5 M10 14l2 2 2-2"
+      }
+    ]
   }
 } as const;

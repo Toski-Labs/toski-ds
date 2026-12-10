@@ -51,12 +51,17 @@ describe('ícones', () => {
     expect(iconData.weight.shapes[0].d).toBe('M5 20h14 M12 4v16 M6 8l-3 6a3 3 0 0 0 6 0z M18 8l-3 6a3 3 0 0 0 6 0z M6 8h12');
   });
 
-  it('ícones da 0.12.0: família (venda dura) e play cheio (remédio pausado), com o tamanho e o traço do quadro', () => {
+  it('ícones da 0.12.0: família (venda dura), nuvem (lembrete de salvar) e play cheio (remédio pausado), com o tamanho e o traço do quadro', () => {
     expect(iconData.family.mobile).toBe('familia');
     expect(iconData.family.size).toBe(20);
     expect(iconData.family.stroke).toBe(2);
     expect(iconData.family.filled).toBe(false);
     expect(iconData.family.shapes[0].d).toBe('M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6 M17 11a2.5 2.5 0 1 0 0-5 M17 14c2.5 0 4.5 2 4.5 5');
+    expect(iconData.cloud.mobile).toBe('nuvem');
+    expect(iconData.cloud.size).toBe(20);
+    expect(iconData.cloud.stroke).toBe(2);
+    expect(iconData.cloud.filled).toBe(false);
+    expect(iconData.cloud.shapes[0].d).toBe('M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z M12 11v5 M10 14l2 2 2-2');
     expect(iconData.play.mobile).toBe('play');
     expect(iconData.play.size).toBe(14);
     expect(iconData.play.filled).toBe(true);

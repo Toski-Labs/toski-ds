@@ -803,7 +803,8 @@
     "seringa": "syringe",
     "sino": "notification",
     "familia": "family",
-    "play": "play"
+    "play": "play",
+    "nuvem": "cloud"
   },
   "rules": {
     "pdf": "O arquivo do PDF usa sempre os valores claros; só a prévia na tela escura usa os escuros.",

@@ -335,5 +335,9 @@
     "web": "play",
     "mobile": "play",
     "fill": true
+  },
+  "nuvem": {
+    "web": "cloud",
+    "mobile": "nuvem"
   }
 }
