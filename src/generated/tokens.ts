@@ -30,10 +30,16 @@ export const tokens = {
     "accent-text": "#94481A",
     "link": "#94481A",
     "phone-ring": "transparent",
+    "phone-bezel": "#1B1511",
     "footer": "#231B17",
     "footer-ink": "#F7F1E8",
     "footer-muted": "#C2AE98",
-    "footer-line": "#43352B"
+    "footer-line": "#43352B",
+    "footer-accent": "#DB9A5B",
+    "feature-card": "#A9541F",
+    "on-feature-card": "#FFF8EE",
+    "on-feature-card-accent": "#FFF8EE",
+    "on-feature-card-muted": "#FFF8EE"
   },
   "dark": {
     "background": "#231B17",
@@ -56,10 +62,16 @@ export const tokens = {
     "accent-text": "#DB9A5B",
     "link": "#E8B27C",
     "phone-ring": "#43352B",
+    "phone-bezel": "#1B1511",
     "footer": "#1B1511",
     "footer-ink": "#F7F1E8",
     "footer-muted": "#C2AE98",
-    "footer-line": "#43352B"
+    "footer-line": "#43352B",
+    "footer-accent": "#DB9A5B",
+    "feature-card": "#7E3C14",
+    "on-feature-card": "#FFF8EE",
+    "on-feature-card-accent": "#FFF8EE",
+    "on-feature-card-muted": "#FFF8EE"
   },
   "font": {
     "family": "Outfit",
@@ -250,6 +262,16 @@ export const tokens = {
       }
     }
   },
+  "pet": {
+    "avatars": [
+      "#DB9A5B",
+      "#8FA07C",
+      "#E2C79A",
+      "#C9B8A6",
+      "#B7C4D1",
+      "#D8C0D6"
+    ]
+  },
   "icons": [
     "help",
     "settings",
@@ -333,7 +355,10 @@ export const tokens = {
     "store",
     "wifi-off",
     "syringe",
-    "notification"
+    "notification",
+    "family",
+    "play",
+    "cloud"
   ]
 } as const;
 

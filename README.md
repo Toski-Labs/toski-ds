@@ -24,15 +24,17 @@ site (Astro + Tailwind CSS 4), no app iOS (SwiftUI) e nos temas (VS Code e iTerm
 | `build/json/web.json` · `mobile.json` | JSON simples por plataforma (temas do VS Code e do iTerm2, scripts) |
 | `build/json/app-tokens.json` | Tokens no formato do app Pawta (copiado com `npm run sync:app`) |
 | `build/swift/ToskiTokens.swift` | SwiftUI: medidas dos componentes do app (`ToskiComponent`) e animações (`ToskiMotionTokens`) |
-| `icons/` | 83 ícones de traço (`svg/`) e o mapa de nomes web ↔ app (`icons.json`) |
+| `icons/` | 86 ícones (`svg/`; 84 de traço e 2 cheios, `"fill": true`) e o mapa de nomes web ↔ app (`icons.json`) |
 | `styles/tailwind.css` | Tudo o que um projeto com Tailwind CSS 4 precisa importar |
 | `src/components/` | Componentes React + TypeScript + Tailwind CSS 4 |
 | `assets/` | SVGs da Paçoca e do ícone do app (para o Xcode) |
 | `docs/` | Páginas do Storybook (Introdução, Como usar, Cores, Tipografia, Raios) |
 
-Componentes: `Button` (primary, secondary, light; lg 54px e md 48px), `Pill` (status, outline, tag, plus),
-`Card` (surface, plain, hero, dashed; raios card 18 e panel 28), `IconBox`, `Kicker`, `SectionHeading`,
-`CheckList`, `Icon` (83 ícones de traço em SVG inline, os mesmos do app), `AppIcon` e `Mascot` (Paçoca).
+Componentes: `Button` (primary, secondary, light; lg 54px e md 48px), `Pill` (status, outline, tag, plus,
+plus-inverse), `Card` (surface, plain, hero, dashed, feature; raios card 18 e panel 28), `IconBox`, `Kicker`
+(accent, muted, feature), `SectionHeading`, `CheckList` (success, accent, feature), `Icon` (86 ícones em SVG inline,
+os mesmos do app), `AppIcon`, `Mascot` (Paçoca) e, dos produtos, `ProductIcon`, `ProductMascot` e `ProductLogo`.
+Nenhum componente emite `style=""` (cabe numa CSP sem `unsafe-inline`).
 
 ## Uso rápido
 

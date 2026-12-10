@@ -8,7 +8,7 @@ const meta = {
   title: 'Componentes/CheckList',
   component: CheckList,
   args: { items, tone: 'accent', columns: false },
-  argTypes: { tone: { control: 'inline-radio', options: ['accent', 'success'] } },
+  argTypes: { tone: { control: 'inline-radio', options: ['accent', 'success', 'feature'] } },
   parameters: { docs: { description: { component: 'Lista com check: success (grátis) ou accent (Plus). O `<ul>` leva `role="list"`: o Tailwind tira os marcadores (`list-style: none`) e, sem o papel explícito, o Safari/VoiceOver deixa de anunciar a lista.' } } },
 } satisfies Meta<typeof CheckList>;
 
@@ -17,6 +17,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Accent: Story = {};
 export const Success: Story = { args: { tone: 'success' } };
+export const Feature: Story = {
+  args: { tone: 'feature' },
+  decorators: [(S) => <div className="rounded-panel bg-feature-card p-6"><S /></div>],
+};
 export const Columns: Story = { name: 'Colunas', args: { columns: true } };
 
 export const LightAndDarkStory: Story = {

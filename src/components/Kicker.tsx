@@ -2,7 +2,8 @@ import type { HTMLAttributes } from 'react';
 import { cx } from '../utils/cx';
 
 export interface KickerProps extends HTMLAttributes<HTMLElement> {
-  tone?: 'accent' | 'muted';
+  /** accent = destaque · muted = apoio · feature = sobre o Card variant="feature" */
+  tone?: 'accent' | 'muted' | 'feature';
   as?: 'p' | 'span' | 'div';
 }
 
@@ -12,7 +13,7 @@ export function Kicker({ tone = 'accent', as: Tag = 'p', className, ...rest }: K
     <Tag
       className={cx(
         'text-[13px] font-semibold uppercase tracking-[0.06em]',
-        tone === 'accent' ? 'text-accent-text' : 'text-muted',
+        tone === 'accent' ? 'text-accent-text' : tone === 'feature' ? 'text-on-feature-card-accent' : 'text-muted',
         className,
       )}
       {...rest}

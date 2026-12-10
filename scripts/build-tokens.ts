@@ -57,6 +57,20 @@ function cssVars(mode: 'light' | 'dark', indent: string): string {
   return colors.map((c) => `${indent}--toski-${c.name}: ${c[mode]};`).join('\n');
 }
 
+/**
+ * Qual versão da arte de produto aparece ([data-art="light"|"dark"], em styles/tailwind.css). Variável herdada:
+ * segue o claro/escuro do contêiner mais próximo, não só o do <html>.
+ */
+function artVars(mode: 'light' | 'dark', indent: string): string {
+  return [
+    `${indent}--toski-art-light: ${mode === 'light' ? 'block' : 'none'};`,
+    `${indent}--toski-art-dark: ${mode === 'light' ? 'none' : 'block'};`,
+  ].join('\n');
+}
+
+/** Avatares dos pets na web (mobile.pet.avatars, iguais nos dois modos): --toski-pet-avatar-1 a -6. */
+const petAvatarVars = mobile.pet.avatars.map((v, i) => `  --toski-pet-avatar-${i + 1}: ${v};`).join('\n');
+
 const bezier = (c: number[]) => `cubic-bezier(${c.join(', ')})`;
 const motionVars = [
   `  --toski-ease-in-out: ${bezier(motion.curve.easeInOut)};`,
@@ -97,8 +111,12 @@ ${layoutVars}
   /* Movimento */
 ${motionVars}
 
+  /* Avatares dos pets (iguais nos dois modos) */
+${petAvatarVars}
+
   /* Cores semânticas */
 ${cssVars('light', '  ')}
+${artVars('light', '  ')}
 }
 
 /* Escuro pelo sistema, a menos que a pessoa tenha escolhido "Claro" (data-theme="light") */
@@ -106,6 +124,7 @@ ${cssVars('light', '  ')}
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 ${cssVars('dark', '    ')}
+${artVars('dark', '    ')}
   }
 }
 
@@ -113,11 +132,28 @@ ${cssVars('dark', '    ')}
 :root[data-theme="dark"] {
   color-scheme: dark;
 ${cssVars('dark', '  ')}
+${artVars('dark', '  ')}
 }
 
 /* Claro escolhido manualmente */
 :root[data-theme="light"] {
   color-scheme: light;
+}
+
+/*
+  Claro ou escuro só num elemento (ex.: a folha do PDF sempre clara numa página escura):
+  <div data-theme="light">. Redeclara as cores daquele modo e o color-scheme (light-dark() segue).
+*/
+[data-theme="light"] {
+  color-scheme: light;
+${cssVars('light', '  ')}
+${artVars('light', '  ')}
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+${cssVars('dark', '  ')}
+${artVars('dark', '  ')}
 }
 `;
 }
@@ -125,6 +161,7 @@ ${cssVars('dark', '  ')}
 function buildTheme(): string {
   const semantic = colors.map((c) => `  --color-${c.name}: var(--toski-${c.name});`).join('\n');
   const brandColors = brand.map((b) => `  --color-${b.name}: ${b.value};`).join('\n');
+  const petAvatars = mobile.pet.avatars.map((_, i) => `  --color-pet-avatar-${i + 1}: var(--toski-pet-avatar-${i + 1});`).join('\n');
   const radiusVars = radii.map((r) => `  --radius-${r.name}: ${px(r.value)};`).join('\n');
   // container → max-w-page · gutter → px-gutter
   const layoutVars = layout
@@ -136,6 +173,9 @@ function buildTheme(): string {
 /* Cores semânticas: bg-surface, text-muted, border-line, bg-accent… (mudam com o tema) */
 @theme inline {
 ${semantic}
+
+  /* Avatares dos pets: bg-pet-avatar-1 a bg-pet-avatar-6 */
+${petAvatars}
 }
 
 /* Valores fixos: cores da marca, fonte, raios (rounded-card…) e layout (max-w-page, px-gutter) */
@@ -167,6 +207,7 @@ function webData(themeId?: string) {
     radius: Object.fromEntries([...radii, ...webRadii].map((r) => [r.name, r.value])),
     layout: Object.fromEntries(layout.map((l) => [l.name, l.value])),
     motion: stripDescriptions(motion),
+    pet: { avatars: mobile.pet.avatars },
     icons: iconEntries.map((i) => i.web),
     ...(themeId ? { product: productData(themeId, 'web') } : {}),
   };
@@ -663,25 +704,42 @@ function buildIconsTs(): string {
   for (const entry of iconEntries) {
     if (!files.has(entry.id)) throw new Error(`icons/icons.json cita ${entry.id}, mas não existe icons/svg/${entry.id}.svg`);
     files.delete(entry.id);
-    data[entry.web] = { mobile: entry.mobile ?? null, ...parseSvg(join(dir, `${entry.id}.svg`)) };
+    const svg = parseSvg(join(dir, `${entry.id}.svg`));
+    if (svg.filled !== !!entry.fill) {
+      throw new Error(
+        `icons/icons.json: ${entry.id} ${entry.fill ? 'tem "fill": true, mas o SVG é de traço' : 'é cheio no SVG; marque "fill": true no manifesto'}`,
+      );
+    }
+    data[entry.web] = { mobile: entry.mobile ?? null, ...svg };
   }
   if (files.size) throw new Error(`SVG sem entrada em icons/icons.json: ${[...files].join(', ')}`);
-  return `// ${HEADER}\n// Ícones de traço (icons/svg/*.svg + icons/icons.json). size/stroke = padrão do canvas.\n\nexport const iconData = ${JSON.stringify(data, null, 2)} as const;\n`;
+  return `// ${HEADER}\n// Ícones (icons/svg/*.svg + icons/icons.json). size/stroke = padrão do canvas; filled = cheio (sem traço).\n\nexport const iconData = ${JSON.stringify(data, null, 2)} as const;\n`;
 }
 
 // =====================================================================
 // TEMAS DE PRODUTO
 // =====================================================================
 
-/** Só as variáveis que o tema troca. Carregue depois de tokens.css e ligue com <html data-product="…">. */
+/** Só as variáveis que o tema troca. Carregue depois de tokens.css e ligue com data-product="…" no <html> ou num elemento. */
 function buildThemeCss(themeId: string): string {
   const t = themes[themeId];
   const vars = themeOverrides('web', themeId);
+  const members = t.members ? Object.entries(t.members) : [];
+  const memberVars = members.map(([id, m]) => `  --toski-member-${id}: ${m.avatar};`).join('\n');
   const block = (mode: 'light' | 'dark', indent: string) => vars.map((c) => `${indent}--toski-${c.name}: ${c[mode]};`).join('\n');
   const sel = `:root[data-product="${themeId}"]`;
+  const el = `[data-product="${themeId}"]`;
+  const own = Object.keys(t.webColor);
+  // Classes do Tailwind para o que só este produto tem (bg-tag-list, bg-member-ameixa-claro…). Valem quando este
+  // arquivo entra pelo @import do CSS do Tailwind; num <link> comum o navegador ignora o @theme.
+  const themeClasses = [
+    ...own.map((name) => `  --color-${name}: var(--toski-${name});`),
+    ...members.map(([id]) => `  --color-member-${id}: var(--toski-member-${id});`),
+  ];
   return `/* ${HEADER} */
-/* Tema de produto: ${t.name}. Só troca o destaque; o resto vem de tokens.css.
-   Uso: @import "@toski-labs/ds/themes/${themeId}.css"; e <html data-product="${themeId}"> */
+/* Tema de produto: ${t.name}. Só troca o destaque (e o que só o ${t.name} tem); o resto vem de tokens.css.
+   Uso: @import "@toski-labs/ds/themes/${themeId}.css"; e <html data-product="${themeId}">,
+   ou data-product="${themeId}" num elemento (um card): o tema vale só dentro dele. */
 
 ${sel} {
 ${block('light', '  ')}
@@ -696,7 +754,37 @@ ${block('dark', '    ')}
 ${sel}[data-theme="dark"] {
 ${block('dark', '  ')}
 }
-`;
+
+/* Tema de produto num elemento, seguindo o claro/escuro da página */
+${el} {
+${memberVars ? `${memberVars}\n` : ''}${block('light', '  ')}
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) ${el} {
+${block('dark', '    ')}
+  }
+}
+
+:root[data-theme="dark"] ${el} {
+${block('dark', '  ')}
+}
+
+/* Claro ou escuro forçado num elemento (data-theme) dentro do produto, no próprio elemento do produto ou em volta dele */
+:root${el} [data-theme="light"],
+:root ${el} [data-theme="light"],
+:root ${el}[data-theme="light"],
+:root [data-theme="light"] ${el} {
+${block('light', '  ')}
+}
+
+:root${el} [data-theme="dark"],
+:root ${el} [data-theme="dark"],
+:root ${el}[data-theme="dark"],
+:root [data-theme="dark"] ${el} {
+${block('dark', '  ')}
+}
+${themeClasses.length ? `\n@theme inline {\n${themeClasses.join('\n')}\n}\n` : ''}`;
 }
 
 const SWIFT_HELPERS = `    // MARK: Auxiliares

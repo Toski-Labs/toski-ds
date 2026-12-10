@@ -318,6 +318,13 @@
       },
       "linkSmall": {
         "fontSize": 14
+      },
+      "dangerBusy": {
+        "opacity": 0.6,
+        "ringSide": 18,
+        "ringStroke": 2.5,
+        "ringTrackOpacity": 0.35,
+        "gap": 10
       }
     },
     "pill": {
@@ -361,14 +368,25 @@
       "height": 50,
       "heightWithIcon": 48,
       "iconSide": 30,
-      "gap": 8
+      "gap": 8,
+      "devMode": {
+        "height": 48,
+        "gap": 12,
+        "nameFontSize": 16,
+        "valueFontSize": 15
+      }
     },
     "formRow": {
       "height": 50,
       "heightWithSubtitle": 58,
       "verticalPadding": 10,
       "subtitleFontSize": 12.5,
-      "valueButtonHeight": 36
+      "valueButtonHeight": 36,
+      "accessibilityStack": {
+        "spacing": 4,
+        "verticalPadding": 8,
+        "minHeight": 52
+      }
     },
     "segmented": {
       "itemHeight": 38,
@@ -417,6 +435,130 @@
       "discSide": 200,
       "fallenBallWidth": 168,
       "ballSide": 37
+    },
+    "devBadge": {
+      "regular": {
+        "height": 26,
+        "fontSize": 12,
+        "horizontalPadding": 10,
+        "tracking": 0.08
+      },
+      "compact": {
+        "height": 14,
+        "fontSize": 9,
+        "horizontalPadding": 7,
+        "tracking": 0.08
+      },
+      "nova": {
+        "height": 20,
+        "fontSize": 11,
+        "horizontalPadding": 7,
+        "tracking": 0.06
+      }
+    },
+    "linkMenu": {
+      "fontSize": 15,
+      "gap": 4,
+      "chevronSize": 16,
+      "chevronStroke": 2.2,
+      "minHeight": 44
+    },
+    "addRowButton": {
+      "iconSize": 16,
+      "iconStroke": 2.4,
+      "fontSize": 16,
+      "gap": 6,
+      "minHeight": 44
+    },
+    "staticValue": {
+      "fontSize": 15
+    },
+    "choiceRow": {
+      "radius": "surface",
+      "horizontalPadding": 16,
+      "verticalPadding": 12,
+      "gap": 12,
+      "markerSide": 22,
+      "markerStroke": 2,
+      "markerDot": 10,
+      "textSpacing": 2,
+      "titleFontSize": 16,
+      "subtitleFontSize": 14,
+      "subtitleLineHeight": 1.35,
+      "selectedRing": 2
+    },
+    "phoneField": {
+      "gap": 8,
+      "countryButton": {
+        "height": 50,
+        "radius": "surface",
+        "leadingPadding": 10,
+        "trailingPadding": 12,
+        "gap": 8,
+        "codeFontSize": 16,
+        "chevronSize": 14,
+        "chevronStroke": 2.2
+      },
+      "countryBadge": {
+        "height": 24,
+        "fontSize": 11,
+        "horizontalPadding": 7,
+        "tracking": 0.04
+      }
+    },
+    "countrySheet": {
+      "spacing": 14
+    },
+    "countryRow": {
+      "height": 52,
+      "gap": 12,
+      "badgeWidth": 36,
+      "badgeHeight": 24,
+      "badgeFontSize": 11,
+      "nameFontSize": 16,
+      "dialCodeFontSize": 15
+    },
+    "pausedCard": {
+      "iconCircle": 44,
+      "iconSize": 20,
+      "iconStroke": 1.9,
+      "titleSpacing": 3,
+      "contentInset": 58,
+      "progressGap": 10,
+      "progressLabelFontSize": 14,
+      "resumeButton": {
+        "height": 44,
+        "radius": "surface",
+        "fontSize": 15,
+        "gap": 8,
+        "playSize": 14
+      }
+    },
+    "feedbackButton": {
+      "minHeight": 84,
+      "radius": "surface",
+      "iconSize": 22,
+      "fontSize": 14,
+      "lineHeight": 1.2,
+      "spacing": 6,
+      "horizontalPadding": 6
+    },
+    "providerButton": {
+      "height": 54,
+      "radius": "surface",
+      "fontSize": 17,
+      "verticalPadding": 12,
+      "apple": {
+        "logoWidth": 18,
+        "logoHeight": 20,
+        "gap": 8
+      },
+      "google": {
+        "logoSide": 24,
+        "gap": 12,
+        "horizontalPadding": 16,
+        "borderWidth": 1
+      }
     }
   },
   "motion": {
@@ -659,7 +801,10 @@
     "loja": "store",
     "sem-rede": "wifi-off",
     "seringa": "syringe",
-    "sino": "notification"
+    "sino": "notification",
+    "familia": "family",
+    "play": "play",
+    "nuvem": "cloud"
   },
   "rules": {
     "pdf": "O arquivo do PDF usa sempre os valores claros; só a prévia na tela escura usa os escuros.",

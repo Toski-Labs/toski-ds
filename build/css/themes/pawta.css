@@ -1,6 +1,7 @@
 /* Gerado por scripts/build-tokens.ts a partir de tokens/tokens.json. Não edite à mão. */
-/* Tema de produto: Pawta. Só troca o destaque; o resto vem de tokens.css.
-   Uso: @import "@toski-labs/ds/themes/pawta.css"; e <html data-product="pawta"> */
+/* Tema de produto: Pawta. Só troca o destaque (e o que só o Pawta tem); o resto vem de tokens.css.
+   Uso: @import "@toski-labs/ds/themes/pawta.css"; e <html data-product="pawta">,
+   ou data-product="pawta" num elemento (um card): o tema vale só dentro dele. */
 
 :root[data-product="pawta"] {
   --toski-hero: #E3E6F5;
@@ -9,6 +10,10 @@
   --toski-on-accent: #FFF8EE;
   --toski-accent-text: #3E4C8A;
   --toski-link: #2C376A;
+  --toski-footer-accent: #A9B4E8;
+  --toski-feature-card: #3E4C8A;
+  --toski-on-feature-card-accent: #C9D0F2;
+  --toski-on-feature-card-muted: rgba(255,248,238,0.8);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,6 +24,10 @@
     --toski-on-accent: #231B17;
     --toski-accent-text: #A9B4E8;
     --toski-link: #C9D0F2;
+    --toski-footer-accent: #A9B4E8;
+    --toski-feature-card: #2C376A;
+    --toski-on-feature-card-accent: #C9D0F2;
+    --toski-on-feature-card-muted: rgba(255,248,238,0.8);
   }
 }
 
@@ -29,4 +38,83 @@
   --toski-on-accent: #231B17;
   --toski-accent-text: #A9B4E8;
   --toski-link: #C9D0F2;
+  --toski-footer-accent: #A9B4E8;
+  --toski-feature-card: #2C376A;
+  --toski-on-feature-card-accent: #C9D0F2;
+  --toski-on-feature-card-muted: rgba(255,248,238,0.8);
+}
+
+/* Tema de produto num elemento, seguindo o claro/escuro da página */
+[data-product="pawta"] {
+  --toski-hero: #E3E6F5;
+  --toski-accent: #3E4C8A;
+  --toski-accent-hover: #2C376A;
+  --toski-on-accent: #FFF8EE;
+  --toski-accent-text: #3E4C8A;
+  --toski-link: #2C376A;
+  --toski-footer-accent: #A9B4E8;
+  --toski-feature-card: #3E4C8A;
+  --toski-on-feature-card-accent: #C9D0F2;
+  --toski-on-feature-card-muted: rgba(255,248,238,0.8);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-product="pawta"] {
+    --toski-hero: #2A2E45;
+    --toski-accent: #A9B4E8;
+    --toski-accent-hover: #C9D0F2;
+    --toski-on-accent: #231B17;
+    --toski-accent-text: #A9B4E8;
+    --toski-link: #C9D0F2;
+    --toski-footer-accent: #A9B4E8;
+    --toski-feature-card: #2C376A;
+    --toski-on-feature-card-accent: #C9D0F2;
+    --toski-on-feature-card-muted: rgba(255,248,238,0.8);
+  }
+}
+
+:root[data-theme="dark"] [data-product="pawta"] {
+  --toski-hero: #2A2E45;
+  --toski-accent: #A9B4E8;
+  --toski-accent-hover: #C9D0F2;
+  --toski-on-accent: #231B17;
+  --toski-accent-text: #A9B4E8;
+  --toski-link: #C9D0F2;
+  --toski-footer-accent: #A9B4E8;
+  --toski-feature-card: #2C376A;
+  --toski-on-feature-card-accent: #C9D0F2;
+  --toski-on-feature-card-muted: rgba(255,248,238,0.8);
+}
+
+/* Claro ou escuro forçado num elemento (data-theme) dentro do produto, no próprio elemento do produto ou em volta dele */
+:root[data-product="pawta"] [data-theme="light"],
+:root [data-product="pawta"] [data-theme="light"],
+:root [data-product="pawta"][data-theme="light"],
+:root [data-theme="light"] [data-product="pawta"] {
+  --toski-hero: #E3E6F5;
+  --toski-accent: #3E4C8A;
+  --toski-accent-hover: #2C376A;
+  --toski-on-accent: #FFF8EE;
+  --toski-accent-text: #3E4C8A;
+  --toski-link: #2C376A;
+  --toski-footer-accent: #A9B4E8;
+  --toski-feature-card: #3E4C8A;
+  --toski-on-feature-card-accent: #C9D0F2;
+  --toski-on-feature-card-muted: rgba(255,248,238,0.8);
+}
+
+:root[data-product="pawta"] [data-theme="dark"],
+:root [data-product="pawta"] [data-theme="dark"],
+:root [data-product="pawta"][data-theme="dark"],
+:root [data-theme="dark"] [data-product="pawta"] {
+  --toski-hero: #2A2E45;
+  --toski-accent: #A9B4E8;
+  --toski-accent-hover: #C9D0F2;
+  --toski-on-accent: #231B17;
+  --toski-accent-text: #A9B4E8;
+  --toski-link: #C9D0F2;
+  --toski-footer-accent: #A9B4E8;
+  --toski-feature-card: #2C376A;
+  --toski-on-feature-card-accent: #C9D0F2;
+  --toski-on-feature-card-muted: rgba(255,248,238,0.8);
 }

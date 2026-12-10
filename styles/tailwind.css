@@ -22,23 +22,39 @@
   padding-inline: var(--spacing-gutter);
 }
 
-/* Arte de produto (ProductMascot) em claro e escuro: mostra a versão do tema ativo */
+/*
+  Arte de produto (ProductIcon variant="auto", ProductMascot, ProductLogo) em claro e escuro: mostra a versão do
+  claro/escuro do contêiner mais próximo. --toski-art-light e --toski-art-dark vêm de tokens.css e trocam em cada
+  data-theme (no <html> ou num elemento) e com o escuro do sistema.
+*/
+[data-art="light"] {
+  display: var(--toski-art-light, block) !important;
+}
 [data-art="dark"] {
-  display: none !important;
+  display: var(--toski-art-dark, none) !important;
 }
-:root[data-theme="dark"] [data-art="light"] {
-  display: none !important;
+
+/*
+  Cores da Paçoca (Mascot), só dentro do <svg>. light-dark() segue o color-scheme (data-theme no <html> ou num
+  elemento, prefers-color-scheme ou o quadro claro/escuro do Storybook). No escuro o corpo ganha contorno creme e o
+  focinho fica mais escuro. Não são tokens públicos (marca Toski Labs).
+*/
+.toski-mascot {
+  --mascot-outline: light-dark(transparent, #F4E4CC);
+  --mascot-nose: light-dark(#231B17, #100C0A);
+  --mascot-ball-outline: light-dark(#EFDCC2, #F4E4CC);
 }
-:root[data-theme="dark"] [data-art="dark"] {
-  display: block !important;
+.toski-mascot-outline {
+  stroke: var(--mascot-outline);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) [data-art="light"] {
-    display: none !important;
-  }
-  :root:not([data-theme="light"]) [data-art="dark"] {
-    display: block !important;
-  }
+.toski-mascot-nose {
+  fill: var(--mascot-nose);
+}
+.toski-mascot-ball-outline {
+  stroke: var(--mascot-ball-outline);
+}
+.toski-mascot-ground {
+  stroke: var(--toski-background);
 }
 
 @layer base {

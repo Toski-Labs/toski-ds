@@ -1,5 +1,5 @@
 // Gerado por scripts/build-tokens.ts a partir de tokens/tokens.json. Não edite à mão.
-// Ícones de traço (icons/svg/*.svg + icons/icons.json). size/stroke = padrão do canvas.
+// Ícones (icons/svg/*.svg + icons/icons.json). size/stroke = padrão do canvas; filled = cheio (sem traço).
 
 export const iconData = {
   "help": {
@@ -1007,6 +1007,42 @@ export const iconData = {
     "shapes": [
       {
         "d": "M18 16V11a6 6 0 1 0-12 0v5l-1.5 2h15z M10 20.5a2 2 0 0 0 4 0"
+      }
+    ]
+  },
+  "family": {
+    "mobile": "familia",
+    "size": 20,
+    "stroke": 2,
+    "filled": false,
+    "linejoin": "round",
+    "shapes": [
+      {
+        "d": "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6 M17 11a2.5 2.5 0 1 0 0-5 M17 14c2.5 0 4.5 2 4.5 5"
+      }
+    ]
+  },
+  "play": {
+    "mobile": "play",
+    "size": 14,
+    "stroke": 2,
+    "filled": true,
+    "linejoin": null,
+    "shapes": [
+      {
+        "d": "M8 5v14l11-7z"
+      }
+    ]
+  },
+  "cloud": {
+    "mobile": "nuvem",
+    "size": 20,
+    "stroke": 2,
+    "filled": false,
+    "linejoin": "round",
+    "shapes": [
+      {
+        "d": "M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z M12 11v5 M10 14l2 2 2-2"
       }
     ]
   }

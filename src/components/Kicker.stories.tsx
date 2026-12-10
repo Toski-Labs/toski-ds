@@ -6,7 +6,7 @@ const meta = {
   title: 'Componentes/Kicker',
   component: Kicker,
   args: { children: 'Projetos', tone: 'accent' },
-  argTypes: { tone: { control: 'inline-radio', options: ['accent', 'muted'] } },
+  argTypes: { tone: { control: 'inline-radio', options: ['accent', 'muted', 'feature'] } },
   parameters: { docs: { description: { component: 'Rótulo de seção: 13px, 600, caixa alta. accent usa accent-text (4,5:1 sobre todos os fundos).' } } },
 } satisfies Meta<typeof Kicker>;
 
@@ -15,6 +15,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Accent: Story = {};
 export const Muted: Story = { args: { tone: 'muted' } };
+export const Feature: Story = {
+  args: { tone: 'feature' },
+  decorators: [(S) => <div className="rounded-panel bg-feature-card p-6"><S /></div>],
+};
 
 export const LightAndDarkStory: Story = {
   name: 'Claro e escuro',

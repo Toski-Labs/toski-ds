@@ -38,6 +38,14 @@
   --toski-pressed-opacity: 0.7;
   --toski-disabled-opacity: 0.5;
 
+  /* Avatares dos pets (iguais nos dois modos) */
+  --toski-pet-avatar-1: #DB9A5B;
+  --toski-pet-avatar-2: #8FA07C;
+  --toski-pet-avatar-3: #E2C79A;
+  --toski-pet-avatar-4: #C9B8A6;
+  --toski-pet-avatar-5: #B7C4D1;
+  --toski-pet-avatar-6: #D8C0D6;
+
   /* Cores semânticas */
   --toski-background: #F7F1E8;
   --toski-surface: #FFFFFF;
@@ -59,10 +67,18 @@
   --toski-accent-text: #94481A;
   --toski-link: #94481A;
   --toski-phone-ring: transparent;
+  --toski-phone-bezel: #1B1511;
   --toski-footer: #231B17;
   --toski-footer-ink: #F7F1E8;
   --toski-footer-muted: #C2AE98;
   --toski-footer-line: #43352B;
+  --toski-footer-accent: #DB9A5B;
+  --toski-feature-card: #A9541F;
+  --toski-on-feature-card: #FFF8EE;
+  --toski-on-feature-card-accent: #FFF8EE;
+  --toski-on-feature-card-muted: #FFF8EE;
+  --toski-art-light: block;
+  --toski-art-dark: none;
 }
 
 /* Escuro pelo sistema, a menos que a pessoa tenha escolhido "Claro" (data-theme="light") */
@@ -89,10 +105,18 @@
     --toski-accent-text: #DB9A5B;
     --toski-link: #E8B27C;
     --toski-phone-ring: #43352B;
+    --toski-phone-bezel: #1B1511;
     --toski-footer: #1B1511;
     --toski-footer-ink: #F7F1E8;
     --toski-footer-muted: #C2AE98;
     --toski-footer-line: #43352B;
+    --toski-footer-accent: #DB9A5B;
+    --toski-feature-card: #7E3C14;
+    --toski-on-feature-card: #FFF8EE;
+    --toski-on-feature-card-accent: #FFF8EE;
+    --toski-on-feature-card-muted: #FFF8EE;
+    --toski-art-light: none;
+    --toski-art-dark: block;
   }
 }
 
@@ -119,13 +143,97 @@
   --toski-accent-text: #DB9A5B;
   --toski-link: #E8B27C;
   --toski-phone-ring: #43352B;
+  --toski-phone-bezel: #1B1511;
   --toski-footer: #1B1511;
   --toski-footer-ink: #F7F1E8;
   --toski-footer-muted: #C2AE98;
   --toski-footer-line: #43352B;
+  --toski-footer-accent: #DB9A5B;
+  --toski-feature-card: #7E3C14;
+  --toski-on-feature-card: #FFF8EE;
+  --toski-on-feature-card-accent: #FFF8EE;
+  --toski-on-feature-card-muted: #FFF8EE;
+  --toski-art-light: none;
+  --toski-art-dark: block;
 }
 
 /* Claro escolhido manualmente */
 :root[data-theme="light"] {
   color-scheme: light;
+}
+
+/*
+  Claro ou escuro só num elemento (ex.: a folha do PDF sempre clara numa página escura):
+  <div data-theme="light">. Redeclara as cores daquele modo e o color-scheme (light-dark() segue).
+*/
+[data-theme="light"] {
+  color-scheme: light;
+  --toski-background: #F7F1E8;
+  --toski-surface: #FFFFFF;
+  --toski-tint: #F3E4CF;
+  --toski-hero: #EFDCC2;
+  --toski-ink: #231B17;
+  --toski-muted: #6B5648;
+  --toski-line: #E6D8C4;
+  --toski-accent: #A9541F;
+  --toski-accent-hover: #7E3C14;
+  --toski-on-accent: #FFF8EE;
+  --toski-critical: #A3341A;
+  --toski-critical-bg: #F8E0D4;
+  --toski-critical-line: #EBC0AA;
+  --toski-success: #3F6E3B;
+  --toski-segment: #FFFFFF;
+  --toski-tabbar: #FFFDF9;
+  --toski-tab-idle: #7D6858;
+  --toski-accent-text: #94481A;
+  --toski-link: #94481A;
+  --toski-phone-ring: transparent;
+  --toski-phone-bezel: #1B1511;
+  --toski-footer: #231B17;
+  --toski-footer-ink: #F7F1E8;
+  --toski-footer-muted: #C2AE98;
+  --toski-footer-line: #43352B;
+  --toski-footer-accent: #DB9A5B;
+  --toski-feature-card: #A9541F;
+  --toski-on-feature-card: #FFF8EE;
+  --toski-on-feature-card-accent: #FFF8EE;
+  --toski-on-feature-card-muted: #FFF8EE;
+  --toski-art-light: block;
+  --toski-art-dark: none;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --toski-background: #231B17;
+  --toski-surface: #2E241D;
+  --toski-tint: #3A2D23;
+  --toski-hero: #33271F;
+  --toski-ink: #F7F1E8;
+  --toski-muted: #C2AE98;
+  --toski-line: #43352B;
+  --toski-accent: #DB9A5B;
+  --toski-accent-hover: #E8B27C;
+  --toski-on-accent: #231B17;
+  --toski-critical: #F09A78;
+  --toski-critical-bg: #45261A;
+  --toski-critical-line: #6A3A26;
+  --toski-success: #9CC48F;
+  --toski-segment: #4A3A2E;
+  --toski-tabbar: #1B1511;
+  --toski-tab-idle: #A08B78;
+  --toski-accent-text: #DB9A5B;
+  --toski-link: #E8B27C;
+  --toski-phone-ring: #43352B;
+  --toski-phone-bezel: #1B1511;
+  --toski-footer: #1B1511;
+  --toski-footer-ink: #F7F1E8;
+  --toski-footer-muted: #C2AE98;
+  --toski-footer-line: #43352B;
+  --toski-footer-accent: #DB9A5B;
+  --toski-feature-card: #7E3C14;
+  --toski-on-feature-card: #FFF8EE;
+  --toski-on-feature-card-accent: #FFF8EE;
+  --toski-on-feature-card-muted: #FFF8EE;
+  --toski-art-light: none;
+  --toski-art-dark: block;
 }

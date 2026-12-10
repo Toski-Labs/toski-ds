@@ -5,6 +5,94 @@ Escreva as mudanças em "Próxima versão" enquanto trabalha; `npm run release` 
 
 ## Próxima versão
 
+Sugestão de número ao lançar: **0.12.0** (minor, pré-1.0). As levas A e B são aditivas; a leva C muda o HTML dos
+componentes de arte, sem mudar a API nem o visual (ver "Mudado"). Pendências dos sites e o resto do app levantados em
+10 dez 2026, com as decisões D1 a D12 da Stefany do mesmo dia (todas as recomendações).
+
+### Novo
+
+- **Cartão de destaque na web** (leva A1): `feature-card`, `on-feature-card`, `on-feature-card-accent` e
+  `on-feature-card-muted`, só na web (`web.color`), com tema. Base `#A9541F` / `#7E3C14` (o `featureCard` do app até a
+  0.7.0), Pawta `#3E4C8A` / `#2C376A`, Koti `#7A3F6E` / `#5E2F55`; texto `#FFF8EE` nos três. O título e os checks
+  (`-accent`) são `#C9D0F2` e o texto corrido (`-muted`) é o creme a 80 % só no Pawta (canvas `site-pethealth`,
+  SiteApp); na base e no Koti os dois caem no `on-feature-card` até um quadro pedir outra cor (D4). Pares novos no
+  contraste: texto, título, texto corrido (composto sobre o cartão) e o PLUS invertido, de 5,01:1 (base, claro) a 10,7:1.
+- **`phone-bezel`** (A2): `#1B1511` nos dois modos, a moldura do celular e do notebook ilustrados, ao lado do
+  `phone-ring`.
+- **`footer-accent`** (A3), com tema: base `#DB9A5B` (o caramelo do "labs"), Pawta `#A9B4E8`, Koti `#D9A6CC`, iguais
+  nos dois modos (o rodapé é escuro nos dois). Contraste sobre `footer`: 7,08 a 8,93:1.
+- **Avatares na web** (A4): `--toski-pet-avatar-1` a `-6` (de `mobile.pet.avatars`, classes `bg-pet-avatar-1` a `-6`)
+  e, no tema Koti, `--toski-member-<id>` (o `avatar` de `themes.koti.members`, classes `bg-member-ameixa-claro` etc.).
+  O `mark` dos membros não vai à web (D8: o escuro ainda é proposta). O `web.json` ganha `pet.avatars`.
+- **Cores só de um produto** (D6): bloco novo `themes.<id>.web.color`, que sai só em `themes/<id>.css` (com o
+  `@theme inline` das classes) e em `web.<id>.json`; o build recusa um nome que já existe na base. Pares em
+  `contrast.themeOnly`.
+- **Selos Lista, Tarefa e Conta do Koti** (A5, K4): `tag-list`, `tag-chore`, `tag-bill` e os `-bg`, no tema Koti. Claro
+  `#7A3F6E`/`#F0E1EC` (6,04:1), `#3F6E3B`/`#E3EBDD` (4,91:1), `#94481A`/`#FBEFDF` (5,78:1); escuro `#231B17` sobre
+  `#D9A6CC` nos três (8,28:1), os do `koti-web` (D7). O `KotiScreen.astro` do site da Toski usa uma cor por tipo no
+  escuro (Lista `#D9A6CC`/`#3A2436`, Tarefa `#9CC48F`/`#2C3A27`, Conta `#DB9A5B`/`#3A2D23`): fica anotado para quando o
+  app do Koti tiver quadro.
+- **Ícones `familia`, `nuvem` e `play`** (A6; web `family`, `cloud` e `play`): a família das causas de "A compra não foi concluída"
+  (quadros da venda, como `NxParte19` e `NxParte39Venda`: 20 px, traço 2; não é o `pessoas`) e o play cheio do "Retomar tratamento" (`NxParte22`,
+  14 px, como o quadro; o app desenha 16). A `nuvem` é a do quadro do lembrete de salvar (`NxEntHomeSemConta`,
+  parte 17): a nuvem com a seta para baixo, 20 px, traço 2, e não o `IconeNuvem` do app (nuvem simples, 24, traço 2,2,
+  que não aparece em nenhum quadro); decisão da Stefany de 10 dez 2026 (D10: valem os ícones do canvas). O `play` é cheio: o `icons.json` ganha `"fill": true` (também no `mais-opcoes`, que já era cheio), e o build
+  falha se o manifesto e o SVG discordarem. O `Icon` já desenha os cheios com `fill = currentColor`. O README passa a
+  contar 86 ícones (84 de traço e 2 cheios).
+- **Tema de produto e claro/escuro num elemento** (B1; D1, D2, D5): `data-product="pawta|koti"` vale em qualquer
+  elemento (um card), seguindo o claro/escuro da página, e `data-theme="light|dark"` num elemento força o modo só ali,
+  redeclarando as cores e o `color-scheme`, com o tema de produto de fora. Funciona com um nível de aninhamento. O
+  `tint` do tema por elemento é o do DS (D2): o card da Toski que usa o `hero` como fundo mantém a linha local
+  `[data-product] { --toski-tint: var(--toski-hero) }`. A folha do PDF sempre clara usa `data-theme="light"` (D5).
+  Stories: "Tema de produto num card" e "Claro dentro do escuro" (Card).
+- **Variantes do cartão de destaque** (B2): `Card variant="feature"`, `Kicker tone="feature"`, `CheckList
+  tone="feature"` e `Pill variant="plus-inverse"` (fundo creme, letra na cor do cartão, as medidas do `plus`), com as
+  classes do bloco do PDF do site do Pawta. Stories em `Componentes`, nos três produtos pelo seletor da barra.
+- **Medidas de componentes do app** (B3, em `mobile.component`; saem em `mobile.json` e `ToskiComponent`, o
+  `sync:app` não leva): `devBadge` (`regular` 26, `compact` 14 com 9/700 e padding 7, `nova` 20), `linkMenu`,
+  `addRowButton`, `staticValue`, `formRow.accessibilityStack` (a regra de empilhar em AX), `choiceRow`, `phoneField`,
+  `countrySheet`, `countryRow`, `button.dangerBusy` (60 % e o anel de 18), `pausedCard`, `row.devMode`,
+  `feedbackButton` e `providerButton` (só as medidas; cores e logotipos seguem a Apple e o Google e ficam no app).
+  Valores dos arquivos do app que reproduzem os quadros da Nova XP. Onde o pedido estava velho, vale o app de hoje: o
+  `phoneField` é o de vidro da Nova XP (50, padding 10/12, cápsula de 24) e não o de 50 com padding 16 e borda 1,5; o
+  `pausedCard` não tem cartão tracejado e o play do quadro é de 14 (o app desenha 16); a linha do Modo dev tem 48; o
+  Feedback tem raio `surface` (22), e não 16.
+- **Arte do 404 do Pawta** (B4, D12): `products/pawta/mascots/pair-fallen-ball-light.svg` e `-dark.svg` (web
+  `pair-fallen-ball-*`, app `dupla-bolinha-caida-*`) e `ProductMascot art="pair-fallen-ball"`. A dupla é a `pair-base`
+  (a composição do `art.ts` do site, viewBox `20 14 450 192`); a bolinha é a do quadro `Site404`: lilás `#A9B4E8` nos
+  dois modos (o site desenhava a Índigo no claro), raio 13 em (446, 190), borda de 4 na cor do fundo (`#F7F1E8` /
+  `#231B17`), costura `#2C376A` de 2 e opacidade 0,6.
+- **`ProductIcon variant="auto"`** (D3): o claro ou o escuro conforme o modo do contêiner. Opcional; o padrão continua
+  `light` e vira `auto` na 1.0.
+
+### Mudado
+
+- **Arte sem `style=""`** (leva C, P7, T3; D3): `Mascot`, `ProductIcon`, `ProductMascot` e `ProductLogo` não emitem mais
+  `style`, que a CSP do Pawta e do Koti proíbe. A largura vai no atributo `width` do `<svg>`; o contêiner usa classes
+  (`inline-block` com largura em px; `block`, e `w-full` no padrão `100%`, com largura em CSS); as cores da Paçoca
+  ficam na classe `.toski-mascot` do `tailwind.css`. Um teste renderiza cada componente e falha se houver `style=`. A
+  API e o visual não mudam; muda o HTML. Num contêiner flex, uma largura em CSS diferente de `100%` pode encolher
+  (antes o `inline-block` com `width` segurava).
+- **`data-art` segue o contêiner**: o `tailwind.css` troca as regras presas ao `<html>` por `--toski-art-light` e
+  `--toski-art-dark`, variáveis do `tokens.css` que trocam em cada `data-theme` (no `<html>` ou num elemento) e com o
+  escuro do sistema. Sem o `tokens.css`, mostra o claro.
+
+### Fica fora
+
+- **`tag.skipped`**: pelo mesmo motivo da 0.11.0 (o pedido diz 13/500; a pílula do app tem 28, 14/600).
+- **`timeRow`** (sem medida própria: é a linha de formulário com o seletor de hora), **`row.about`** e
+  **`row.settings`** (as linhas locais do Sobre e de Ajustes não existem mais no app), **`textArea`** com foco de fora e
+  **`monthYearPicker`** (API, não token).
+- **Datas especiais** (P8, T5; D11): leva própria depois do Natal (0.13.0).
+- **Sombras da web**, **paleta do app do Koti copiada no `KotiScreen`** (T6), **Live Activity do Koti** (K6),
+  **campanha da Toski** (T7), **`mark` escuro dos membros** (D8), **bolinha do onboarding**, **pose do cachorro com
+  bolinha**, **anúncio nativo** e a marca velha do **`Cio`** (M8, sai no app).
+
+### Para quem atualiza
+
+Os sites vêm da 0.6.0 (Pawta e Toski) e da 0.5.3 (Koti). No caminho, a 0.8.0 tirou o `success-bg` da web e a 0.11.0
+redesenhou `bath`, `food` e `weight`; nenhum dos três sites usa esses nomes.
+
 ## 0.11.0 — 2026-12-10
 
 Sugestão de número ao lançar: **0.11.0** (não lançada; quase tudo é aditivo, mas banho, ração e peso mudam de desenho:

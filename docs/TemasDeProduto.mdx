@@ -25,6 +25,21 @@ escolhido, nos modos claro e escuro.
 <html data-product="pawta" data-theme="dark">
 ```
 
+**Num elemento:** `data-product` também vale fora do `<html>`: um card com `data-product="koti"` numa página do Pawta
+troca o destaque só dentro dele e segue o claro/escuro da página. E `data-theme="light"` ou `"dark"` num elemento força
+o modo só ali (a folha do PDF sempre clara numa página escura), com o tema de produto de fora. A arte de produto
+(`ProductIcon variant="auto"`, `ProductMascot`, `ProductLogo`) segue o modo do contêiner mais próximo. Funciona com um
+nível de aninhamento (um `data-theme` dentro de um produto, ou um produto dentro de um `data-theme`).
+
+```html
+<section data-product="koti" class="bg-tint">…</section>
+<div data-theme="light" class="bg-surface">…</div>
+```
+
+O que só um produto tem (os selos Lista, Tarefa e Conta e as cores dos membros do Koti) fica em `themes.<id>.web.color`
+e sai só no `themes/<id>.css` e no `web.<id>.json`, com as classes do Tailwind (`bg-tag-list`, `bg-member-ameixa-claro`)
+quando o tema entra pelo `@import` do CSS.
+
 **App (iOS):** `app-tokens.pawta.json` / `app-tokens.koti.json` (mesmo formato do `app-tokens.json`, com um bloco
 `product` no fim) e `ToskiThemePawta.swift` / `ToskiThemeKoti.swift`. `npm run sync:app -- --theme koti`.
 
@@ -37,7 +52,8 @@ no Bege em `color` e no Neve em `colorNeve`; veja Tokens/Cores › Paletas do ap
 ## O que cada tema troca
 
 `accent`, `on-accent`, `accent-hover` (`accentDeep` no app), `accent-text`, `link`, `tint` e `hero` (compartilhados
-com a web); `toastAction` (só do app); `blackFriday.accent`.
+com a web); `footer-accent`, `feature-card`, `on-feature-card-accent` e `on-feature-card-muted` (só da web);
+`toastAction` (só do app); `blackFriday.accent`.
 O build falha se um tema mexer em qualquer outro token (neutros, critical, success, avatares e bolinhas dos pets,
 avatarUser, tipografia, raios, sombras).
 

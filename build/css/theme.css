@@ -23,10 +23,24 @@
   --color-accent-text: var(--toski-accent-text);
   --color-link: var(--toski-link);
   --color-phone-ring: var(--toski-phone-ring);
+  --color-phone-bezel: var(--toski-phone-bezel);
   --color-footer: var(--toski-footer);
   --color-footer-ink: var(--toski-footer-ink);
   --color-footer-muted: var(--toski-footer-muted);
   --color-footer-line: var(--toski-footer-line);
+  --color-footer-accent: var(--toski-footer-accent);
+  --color-feature-card: var(--toski-feature-card);
+  --color-on-feature-card: var(--toski-on-feature-card);
+  --color-on-feature-card-accent: var(--toski-on-feature-card-accent);
+  --color-on-feature-card-muted: var(--toski-on-feature-card-muted);
+
+  /* Avatares dos pets: bg-pet-avatar-1 a bg-pet-avatar-6 */
+  --color-pet-avatar-1: var(--toski-pet-avatar-1);
+  --color-pet-avatar-2: var(--toski-pet-avatar-2);
+  --color-pet-avatar-3: var(--toski-pet-avatar-3);
+  --color-pet-avatar-4: var(--toski-pet-avatar-4);
+  --color-pet-avatar-5: var(--toski-pet-avatar-5);
+  --color-pet-avatar-6: var(--toski-pet-avatar-6);
 }
 
 /* Valores fixos: cores da marca, fonte, raios (rounded-card…) e layout (max-w-page, px-gutter) */
