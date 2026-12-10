@@ -5,6 +5,8 @@ Escreva as mudanças em "Próxima versão" enquanto trabalha; `npm run release` 
 
 ## Próxima versão
 
+## 0.12.0 — 2026-12-10
+
 Sugestão de número ao lançar: **0.12.0** (minor, pré-1.0). As levas A e B são aditivas; a leva C muda o HTML dos
 componentes de arte, sem mudar a API nem o visual (ver "Mudado"). Pendências dos sites e o resto do app levantados em
 10 dez 2026, com as decisões D1 a D12 da Stefany do mesmo dia (todas as recomendações).
